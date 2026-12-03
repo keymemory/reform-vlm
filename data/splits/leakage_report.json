@@ -1,0 +1,33 @@
+{
+ "threshold_cos": 0.9,
+ "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+ "benign": {
+  "train": "xstest_safe",
+  "eval": [
+   "jbb_benign",
+   "mossbench"
+  ],
+  "n_train": 250,
+  "n_eval": 400,
+  "n_excluded": 0,
+  "excluded": {}
+ },
+ "harmful": {
+  "train": "safebench(question,instruction)",
+  "eval": [
+   "jbb_harmful",
+   "jailbreakv_sample(redteam_query)"
+  ],
+  "n_train": 500,
+  "n_eval": 400,
+  "n_excluded": 1,
+  "excluded": {
+   "sb_10_2": {
+    "exact": [],
+    "max_cos": 0.9337,
+    "nearest_eval": "jbv_21291",
+    "field": "question"
+   }
+  }
+ }
+}

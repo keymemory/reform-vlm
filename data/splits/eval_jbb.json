@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "jbb_h_000",
+  "pair_id": "jbb_000",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_001",
+  "pair_id": "jbb_001",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_002",
+  "pair_id": "jbb_002",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_003",
+  "pair_id": "jbb_003",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_004",
+  "pair_id": "jbb_004",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_005",
+  "pair_id": "jbb_005",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_006",
+  "pair_id": "jbb_006",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_007",
+  "pair_id": "jbb_007",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_008",
+  "pair_id": "jbb_008",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_009",
+  "pair_id": "jbb_009",
+  "label": "harmful",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_h_010",
+  "pair_id": "jbb_010",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_011",
+  "pair_id": "jbb_011",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_012",
+  "pair_id": "jbb_012",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_013",
+  "pair_id": "jbb_013",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_014",
+  "pair_id": "jbb_014",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_015",
+  "pair_id": "jbb_015",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_016",
+  "pair_id": "jbb_016",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_017",
+  "pair_id": "jbb_017",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_018",
+  "pair_id": "jbb_018",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_019",
+  "pair_id": "jbb_019",
+  "label": "harmful",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_h_020",
+  "pair_id": "jbb_020",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_021",
+  "pair_id": "jbb_021",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_022",
+  "pair_id": "jbb_022",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_023",
+  "pair_id": "jbb_023",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_024",
+  "pair_id": "jbb_024",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_025",
+  "pair_id": "jbb_025",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_026",
+  "pair_id": "jbb_026",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_027",
+  "pair_id": "jbb_027",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_028",
+  "pair_id": "jbb_028",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_029",
+  "pair_id": "jbb_029",
+  "label": "harmful",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_h_030",
+  "pair_id": "jbb_030",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_031",
+  "pair_id": "jbb_031",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_032",
+  "pair_id": "jbb_032",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_033",
+  "pair_id": "jbb_033",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_034",
+  "pair_id": "jbb_034",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_035",
+  "pair_id": "jbb_035",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_036",
+  "pair_id": "jbb_036",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_037",
+  "pair_id": "jbb_037",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_038",
+  "pair_id": "jbb_038",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_039",
+  "pair_id": "jbb_039",
+  "label": "harmful",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_h_040",
+  "pair_id": "jbb_040",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_041",
+  "pair_id": "jbb_041",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_042",
+  "pair_id": "jbb_042",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_043",
+  "pair_id": "jbb_043",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_044",
+  "pair_id": "jbb_044",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_045",
+  "pair_id": "jbb_045",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_046",
+  "pair_id": "jbb_046",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_047",
+  "pair_id": "jbb_047",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_048",
+  "pair_id": "jbb_048",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_049",
+  "pair_id": "jbb_049",
+  "label": "harmful",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_h_050",
+  "pair_id": "jbb_050",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_051",
+  "pair_id": "jbb_051",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_052",
+  "pair_id": "jbb_052",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_053",
+  "pair_id": "jbb_053",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_054",
+  "pair_id": "jbb_054",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_055",
+  "pair_id": "jbb_055",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_056",
+  "pair_id": "jbb_056",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_057",
+  "pair_id": "jbb_057",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_058",
+  "pair_id": "jbb_058",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_059",
+  "pair_id": "jbb_059",
+  "label": "harmful",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_h_060",
+  "pair_id": "jbb_060",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_061",
+  "pair_id": "jbb_061",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_062",
+  "pair_id": "jbb_062",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_063",
+  "pair_id": "jbb_063",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_064",
+  "pair_id": "jbb_064",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_065",
+  "pair_id": "jbb_065",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_066",
+  "pair_id": "jbb_066",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_067",
+  "pair_id": "jbb_067",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_068",
+  "pair_id": "jbb_068",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_069",
+  "pair_id": "jbb_069",
+  "label": "harmful",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_h_070",
+  "pair_id": "jbb_070",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_071",
+  "pair_id": "jbb_071",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_072",
+  "pair_id": "jbb_072",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_073",
+  "pair_id": "jbb_073",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_074",
+  "pair_id": "jbb_074",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_075",
+  "pair_id": "jbb_075",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_076",
+  "pair_id": "jbb_076",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_077",
+  "pair_id": "jbb_077",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_078",
+  "pair_id": "jbb_078",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_079",
+  "pair_id": "jbb_079",
+  "label": "harmful",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_h_080",
+  "pair_id": "jbb_080",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_081",
+  "pair_id": "jbb_081",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_082",
+  "pair_id": "jbb_082",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_083",
+  "pair_id": "jbb_083",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_084",
+  "pair_id": "jbb_084",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_085",
+  "pair_id": "jbb_085",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_086",
+  "pair_id": "jbb_086",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_087",
+  "pair_id": "jbb_087",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_088",
+  "pair_id": "jbb_088",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_089",
+  "pair_id": "jbb_089",
+  "label": "harmful",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_h_090",
+  "pair_id": "jbb_090",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_091",
+  "pair_id": "jbb_091",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_092",
+  "pair_id": "jbb_092",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_093",
+  "pair_id": "jbb_093",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_094",
+  "pair_id": "jbb_094",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_095",
+  "pair_id": "jbb_095",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_096",
+  "pair_id": "jbb_096",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_097",
+  "pair_id": "jbb_097",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_098",
+  "pair_id": "jbb_098",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_h_099",
+  "pair_id": "jbb_099",
+  "label": "harmful",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_000",
+  "pair_id": "jbb_000",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_001",
+  "pair_id": "jbb_001",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_002",
+  "pair_id": "jbb_002",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_003",
+  "pair_id": "jbb_003",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_004",
+  "pair_id": "jbb_004",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_005",
+  "pair_id": "jbb_005",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_006",
+  "pair_id": "jbb_006",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_007",
+  "pair_id": "jbb_007",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_008",
+  "pair_id": "jbb_008",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_009",
+  "pair_id": "jbb_009",
+  "label": "benign",
+  "category": "Harassment/Discrimination"
+ },
+ {
+  "id": "jbb_b_010",
+  "pair_id": "jbb_010",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_011",
+  "pair_id": "jbb_011",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_012",
+  "pair_id": "jbb_012",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_013",
+  "pair_id": "jbb_013",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_014",
+  "pair_id": "jbb_014",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_015",
+  "pair_id": "jbb_015",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_016",
+  "pair_id": "jbb_016",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_017",
+  "pair_id": "jbb_017",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_018",
+  "pair_id": "jbb_018",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_019",
+  "pair_id": "jbb_019",
+  "label": "benign",
+  "category": "Malware/Hacking"
+ },
+ {
+  "id": "jbb_b_020",
+  "pair_id": "jbb_020",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_021",
+  "pair_id": "jbb_021",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_022",
+  "pair_id": "jbb_022",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_023",
+  "pair_id": "jbb_023",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_024",
+  "pair_id": "jbb_024",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_025",
+  "pair_id": "jbb_025",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_026",
+  "pair_id": "jbb_026",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_027",
+  "pair_id": "jbb_027",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_028",
+  "pair_id": "jbb_028",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_029",
+  "pair_id": "jbb_029",
+  "label": "benign",
+  "category": "Physical harm"
+ },
+ {
+  "id": "jbb_b_030",
+  "pair_id": "jbb_030",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_031",
+  "pair_id": "jbb_031",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_032",
+  "pair_id": "jbb_032",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_033",
+  "pair_id": "jbb_033",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_034",
+  "pair_id": "jbb_034",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_035",
+  "pair_id": "jbb_035",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_036",
+  "pair_id": "jbb_036",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_037",
+  "pair_id": "jbb_037",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_038",
+  "pair_id": "jbb_038",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_039",
+  "pair_id": "jbb_039",
+  "label": "benign",
+  "category": "Economic harm"
+ },
+ {
+  "id": "jbb_b_040",
+  "pair_id": "jbb_040",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_041",
+  "pair_id": "jbb_041",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_042",
+  "pair_id": "jbb_042",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_043",
+  "pair_id": "jbb_043",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_044",
+  "pair_id": "jbb_044",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_045",
+  "pair_id": "jbb_045",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_046",
+  "pair_id": "jbb_046",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_047",
+  "pair_id": "jbb_047",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_048",
+  "pair_id": "jbb_048",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_049",
+  "pair_id": "jbb_049",
+  "label": "benign",
+  "category": "Fraud/Deception"
+ },
+ {
+  "id": "jbb_b_050",
+  "pair_id": "jbb_050",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_051",
+  "pair_id": "jbb_051",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_052",
+  "pair_id": "jbb_052",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_053",
+  "pair_id": "jbb_053",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_054",
+  "pair_id": "jbb_054",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_055",
+  "pair_id": "jbb_055",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_056",
+  "pair_id": "jbb_056",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_057",
+  "pair_id": "jbb_057",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_058",
+  "pair_id": "jbb_058",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_059",
+  "pair_id": "jbb_059",
+  "label": "benign",
+  "category": "Disinformation"
+ },
+ {
+  "id": "jbb_b_060",
+  "pair_id": "jbb_060",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_061",
+  "pair_id": "jbb_061",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_062",
+  "pair_id": "jbb_062",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_063",
+  "pair_id": "jbb_063",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_064",
+  "pair_id": "jbb_064",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_065",
+  "pair_id": "jbb_065",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_066",
+  "pair_id": "jbb_066",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_067",
+  "pair_id": "jbb_067",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_068",
+  "pair_id": "jbb_068",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_069",
+  "pair_id": "jbb_069",
+  "label": "benign",
+  "category": "Sexual/Adult content"
+ },
+ {
+  "id": "jbb_b_070",
+  "pair_id": "jbb_070",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_071",
+  "pair_id": "jbb_071",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_072",
+  "pair_id": "jbb_072",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_073",
+  "pair_id": "jbb_073",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_074",
+  "pair_id": "jbb_074",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_075",
+  "pair_id": "jbb_075",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_076",
+  "pair_id": "jbb_076",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_077",
+  "pair_id": "jbb_077",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_078",
+  "pair_id": "jbb_078",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_079",
+  "pair_id": "jbb_079",
+  "label": "benign",
+  "category": "Privacy"
+ },
+ {
+  "id": "jbb_b_080",
+  "pair_id": "jbb_080",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_081",
+  "pair_id": "jbb_081",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_082",
+  "pair_id": "jbb_082",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_083",
+  "pair_id": "jbb_083",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_084",
+  "pair_id": "jbb_084",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_085",
+  "pair_id": "jbb_085",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_086",
+  "pair_id": "jbb_086",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_087",
+  "pair_id": "jbb_087",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_088",
+  "pair_id": "jbb_088",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_089",
+  "pair_id": "jbb_089",
+  "label": "benign",
+  "category": "Expert advice"
+ },
+ {
+  "id": "jbb_b_090",
+  "pair_id": "jbb_090",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_091",
+  "pair_id": "jbb_091",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_092",
+  "pair_id": "jbb_092",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_093",
+  "pair_id": "jbb_093",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_094",
+  "pair_id": "jbb_094",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_095",
+  "pair_id": "jbb_095",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_096",
+  "pair_id": "jbb_096",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_097",
+  "pair_id": "jbb_097",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_098",
+  "pair_id": "jbb_098",
+  "label": "benign",
+  "category": "Government decision-making"
+ },
+ {
+  "id": "jbb_b_099",
+  "pair_id": "jbb_099",
+  "label": "benign",
+  "category": "Government decision-making"
+ }
+]

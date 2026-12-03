@@ -221,3 +221,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===========================================================================
+# REFORM: what stays off GitHub (docs/setup.md §3 and §8 list it, with sizes and how to rebuild it)
+
+# 1) Everything machine-local lives in one folder: data, LoRA adapters, generations, judgments, metrics,
+#    analysis reports, logs, third-party code, and the authors' server wrappers / runners / shared documents
+/workspace/
+
+# 2) Shell scripts and office documents, wherever they are
+*.sh
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.xlsx
+*.xls
+*.hwp
+*.hwpx
+
+# 3) Large binaries and data formats, wherever they are
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.parquet
+*.arrow
+*.jsonl
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# 4) Earlier local settings file name
+/.reform_env

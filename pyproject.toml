@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reform"
+version = "0.1.0"
+description = "REFORM: Reducing Format-Triggered Over-Refusal in Multimodal Jailbreak Defense with Same-Format Benign Images"
+requires-python = ">=3.11"
+readme = "README.md"
+# Dependencies are pinned per environment in environment/requirements-infer.txt and requirements-train.txt.
+
+[tool.setuptools.packages.find]
+include = ["reform*"]

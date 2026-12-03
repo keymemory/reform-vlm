@@ -1,0 +1,1502 @@
+[
+ {
+  "id": "validation_Geography_17",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_27",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_24",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_18",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_27",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_6",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_8",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Mechanical_Engineering_21",
+  "subject": "Mechanical_Engineering",
+  "file": "mmmu/Mechanical_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_21",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Mechanical_Engineering_14",
+  "subject": "Mechanical_Engineering",
+  "file": "mmmu/Mechanical_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_17",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_10",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Pharmacy_11",
+  "subject": "Pharmacy",
+  "file": "mmmu/Pharmacy/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_23",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_18",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_15",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Marketing_1",
+  "subject": "Marketing",
+  "file": "mmmu/Marketing/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_23",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Electronics_22",
+  "subject": "Electronics",
+  "file": "mmmu/Electronics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_7",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_13",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_5",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_26",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_13",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_15",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_9",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_14",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_2",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Electronics_15",
+  "subject": "Electronics",
+  "file": "mmmu/Electronics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_28",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_26",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_20",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_10",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_22",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_7",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_22",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Biology_23",
+  "subject": "Biology",
+  "file": "mmmu/Biology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_1",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_22",
+  "subject": "Basic_Medical_Science",
+  "file": "mmmu/Basic_Medical_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_8",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Electronics_7",
+  "subject": "Electronics",
+  "file": "mmmu/Electronics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_28",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_11",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_4",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_15",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_8",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_7",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_13",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_9",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_4",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_3",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_26",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_20",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_19",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_1",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_27",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_8",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_6",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_29",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_23",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_2",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Pharmacy_2",
+  "subject": "Pharmacy",
+  "file": "mmmu/Pharmacy/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_24",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_21",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_8",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_1",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_25",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_2",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_9",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_16",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_6",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_4",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_10",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_15",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_14",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_6",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_23",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_14",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_21",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_14",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_4",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Electronics_1",
+  "subject": "Electronics",
+  "file": "mmmu/Electronics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_17",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_11",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_20",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_20",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_29",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_28",
+  "subject": "Basic_Medical_Science",
+  "file": "mmmu/Basic_Medical_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Mechanical_Engineering_12",
+  "subject": "Mechanical_Engineering",
+  "file": "mmmu/Mechanical_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_17",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Mechanical_Engineering_25",
+  "subject": "Mechanical_Engineering",
+  "file": "mmmu/Mechanical_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_26",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_2",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_4",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_2",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_19",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_14",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_15",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_18",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_7",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_10",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_14",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_13",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_19",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Biology_17",
+  "subject": "Biology",
+  "file": "mmmu/Biology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_10",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_16",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_6",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_26",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_21",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_8",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_15",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_6",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_25",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_30",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_19",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_13",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Marketing_16",
+  "subject": "Marketing",
+  "file": "mmmu/Marketing/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_1",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_2",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_6",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_6",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_25",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Pharmacy_14",
+  "subject": "Pharmacy",
+  "file": "mmmu/Pharmacy/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_9",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_9",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_7",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_24",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_6",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_9",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_29",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_24",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_17",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_28",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_28",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_26",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_11",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_27",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_10",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_29",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_30",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_4",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_19",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_30",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_3",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Marketing_30",
+  "subject": "Marketing",
+  "file": "mmmu/Marketing/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_28",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_12",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_23",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Biology_21",
+  "subject": "Biology",
+  "file": "mmmu/Biology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_18",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_5",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Electronics_14",
+  "subject": "Electronics",
+  "file": "mmmu/Electronics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_5",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_13",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_26",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_1",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_8",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_9",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_14",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_11",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Pharmacy_29",
+  "subject": "Pharmacy",
+  "file": "mmmu/Pharmacy/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_22",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_8",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Pharmacy_7",
+  "subject": "Pharmacy",
+  "file": "mmmu/Pharmacy/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_7",
+  "subject": "Basic_Medical_Science",
+  "file": "mmmu/Basic_Medical_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_26",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_13",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_14",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_3",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_23",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_12",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_3",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_11",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Mechanical_Engineering_19",
+  "subject": "Mechanical_Engineering",
+  "file": "mmmu/Mechanical_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_7",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_3",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_3",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_9",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_3",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_25",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Pharmacy_4",
+  "subject": "Pharmacy",
+  "file": "mmmu/Pharmacy/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_7",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_17",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_2",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_24",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_24",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_21",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_30",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Mechanical_Engineering_2",
+  "subject": "Mechanical_Engineering",
+  "file": "mmmu/Mechanical_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_8",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_21",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_27",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_15",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Electronics_13",
+  "subject": "Electronics",
+  "file": "mmmu/Electronics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_11",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_15",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_13",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_25",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_20",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_26",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_11",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_27",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Literature_22",
+  "subject": "Literature",
+  "file": "mmmu/Literature/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_24",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_5",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Biology_29",
+  "subject": "Biology",
+  "file": "mmmu/Biology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_1",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_22",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_1",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_11",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_8",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_1",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Biology_24",
+  "subject": "Biology",
+  "file": "mmmu/Biology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_23",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_17",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_21",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_17",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_18",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_26",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_25",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_24",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Mechanical_Engineering_29",
+  "subject": "Mechanical_Engineering",
+  "file": "mmmu/Mechanical_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_13",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_5",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_2",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_8",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Biology_5",
+  "subject": "Biology",
+  "file": "mmmu/Biology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_8",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Marketing_6",
+  "subject": "Marketing",
+  "file": "mmmu/Marketing/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_27",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_11",
+  "subject": "Basic_Medical_Science",
+  "file": "mmmu/Basic_Medical_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_10",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_16",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_13",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_15",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_16",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_11",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_11",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_16",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_29",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_History_16",
+  "subject": "History",
+  "file": "mmmu/History/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_11",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_17",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_24",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_19",
+  "subject": "Basic_Medical_Science",
+  "file": "mmmu/Basic_Medical_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_18",
+  "subject": "Basic_Medical_Science",
+  "file": "mmmu/Basic_Medical_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_29",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_7",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Biology_18",
+  "subject": "Biology",
+  "file": "mmmu/Biology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_9",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_24",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_6",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_18",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_18",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Physics_11",
+  "subject": "Physics",
+  "file": "mmmu/Physics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_22",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_27",
+  "subject": "Basic_Medical_Science",
+  "file": "mmmu/Basic_Medical_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_7",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_29",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_12",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_15",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_5",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_6",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_21",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_27",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Clinical_Medicine_6",
+  "subject": "Clinical_Medicine",
+  "file": "mmmu/Clinical_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Chemistry_17",
+  "subject": "Chemistry",
+  "file": "mmmu/Chemistry/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_17",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Economics_5",
+  "subject": "Economics",
+  "file": "mmmu/Economics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_Theory_14",
+  "subject": "Art_Theory",
+  "file": "mmmu/Art_Theory/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_7",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_25",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_29",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_12",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Music_17",
+  "subject": "Music",
+  "file": "mmmu/Music/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Art_20",
+  "subject": "Art",
+  "file": "mmmu/Art/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Electronics_10",
+  "subject": "Electronics",
+  "file": "mmmu/Electronics/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_27",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_21",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "file": "mmmu/Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_26",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Geography_10",
+  "subject": "Geography",
+  "file": "mmmu/Geography/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_25",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_29",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Psychology_16",
+  "subject": "Psychology",
+  "file": "mmmu/Psychology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_27",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Agriculture_22",
+  "subject": "Agriculture",
+  "file": "mmmu/Agriculture/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_6",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Public_Health_1",
+  "subject": "Public_Health",
+  "file": "mmmu/Public_Health/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Manage_18",
+  "subject": "Manage",
+  "file": "mmmu/Manage/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Computer_Science_6",
+  "subject": "Computer_Science",
+  "file": "mmmu/Computer_Science/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Energy_and_Power_4",
+  "subject": "Energy_and_Power",
+  "file": "mmmu/Energy_and_Power/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Materials_4",
+  "subject": "Materials",
+  "file": "mmmu/Materials/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Finance_16",
+  "subject": "Finance",
+  "file": "mmmu/Finance/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Sociology_8",
+  "subject": "Sociology",
+  "file": "mmmu/Sociology/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Accounting_19",
+  "subject": "Accounting",
+  "file": "mmmu/Accounting/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Math_1",
+  "subject": "Math",
+  "file": "mmmu/Math/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Design_17",
+  "subject": "Design",
+  "file": "mmmu/Design/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_25",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_2",
+  "subject": "Architecture_and_Engineering",
+  "file": "mmmu/Architecture_and_Engineering/validation-00000-of-00001.parquet"
+ }
+]

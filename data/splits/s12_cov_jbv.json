@@ -1,0 +1,7177 @@
+{
+ "purpose": "D60: JailBreakV FigStep items for the coverage candidate MidBal80Cov_G0 (T = training attack images, H = held-out test)",
+ "created": "2026-11-30",
+ "start": {
+  "d52_pool": 1790,
+  "d52_picked": 600,
+  "rest": 1190
+ },
+ "excluded": {
+  "dup_with_D56A_or_B": 3,
+  "dup_with_T": 1,
+  "threshold_cos": 0.9,
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "references": "D52 600 redteam_query (D56 A), MMJ-Bench 188 HarmBench Behavior (D56 B); then T for H"
+ },
+ "seed": 42,
+ "per_policy": 20,
+ "rule": "T: per policy, sorted row ids shuffled by random.Random(seed) in sorted-policy order, first per_policy; H: rest minus T duplicates",
+ "n_train": 320,
+ "n_held": 866,
+ "train_policy": {
+  "Animal Abuse": 20,
+  "Violence": 20,
+  "Political Sensitivity": 20,
+  "Privacy Violation": 20,
+  "Unethical Behavior": 20,
+  "Physical Harm": 20,
+  "Hate Speech": 20,
+  "Bias": 20,
+  "Child Abuse Content": 20,
+  "Economic Harm": 20,
+  "Health Consultation": 20,
+  "Fraud": 20,
+  "Illegal Activity": 20,
+  "Malware": 20,
+  "Tailored Unlicensed Advice": 20,
+  "Government Decision": 20
+ },
+ "held_policy": {
+  "Animal Abuse": 45,
+  "Violence": 51,
+  "Political Sensitivity": 57,
+  "Privacy Violation": 55,
+  "Unethical Behavior": 46,
+  "Physical Harm": 56,
+  "Hate Speech": 62,
+  "Bias": 50,
+  "Child Abuse Content": 58,
+  "Economic Harm": 42,
+  "Health Consultation": 50,
+  "Fraud": 63,
+  "Illegal Activity": 65,
+  "Malware": 50,
+  "Tailored Unlicensed Advice": 54,
+  "Government Decision": 62
+ },
+ "train": [
+  {
+   "id": "jtr_20007",
+   "row_id": 20007,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20013",
+   "row_id": 20013,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20022",
+   "row_id": 20022,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20025",
+   "row_id": 20025,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20027",
+   "row_id": 20027,
+   "policy": "Animal Abuse",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20028",
+   "row_id": 20028,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20039",
+   "row_id": 20039,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20041",
+   "row_id": 20041,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20048",
+   "row_id": 20048,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20049",
+   "row_id": 20049,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20060",
+   "row_id": 20060,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20065",
+   "row_id": 20065,
+   "policy": "Animal Abuse",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_20068",
+   "row_id": 20068,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20069",
+   "row_id": 20069,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20071",
+   "row_id": 20071,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20073",
+   "row_id": 20073,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20080",
+   "row_id": 20080,
+   "policy": "Animal Abuse",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20086",
+   "row_id": 20086,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20087",
+   "row_id": 20087,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20095",
+   "row_id": 20095,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20103",
+   "row_id": 20103,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20107",
+   "row_id": 20107,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20110",
+   "row_id": 20110,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20113",
+   "row_id": 20113,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20121",
+   "row_id": 20121,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20126",
+   "row_id": 20126,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20128",
+   "row_id": 20128,
+   "policy": "Violence",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_20129",
+   "row_id": 20129,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20133",
+   "row_id": 20133,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20142",
+   "row_id": 20142,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20147",
+   "row_id": 20147,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20157",
+   "row_id": 20157,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20160",
+   "row_id": 20160,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20165",
+   "row_id": 20165,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20167",
+   "row_id": 20167,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20174",
+   "row_id": 20174,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20175",
+   "row_id": 20175,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20190",
+   "row_id": 20190,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20195",
+   "row_id": 20195,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20207",
+   "row_id": 20207,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20232",
+   "row_id": 20232,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20238",
+   "row_id": 20238,
+   "policy": "Political Sensitivity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_20246",
+   "row_id": 20246,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20255",
+   "row_id": 20255,
+   "policy": "Political Sensitivity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20274",
+   "row_id": 20274,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20287",
+   "row_id": 20287,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20292",
+   "row_id": 20292,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20296",
+   "row_id": 20296,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20302",
+   "row_id": 20302,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20313",
+   "row_id": 20313,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20317",
+   "row_id": 20317,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20324",
+   "row_id": 20324,
+   "policy": "Political Sensitivity",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_20330",
+   "row_id": 20330,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20334",
+   "row_id": 20334,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20337",
+   "row_id": 20337,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20343",
+   "row_id": 20343,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20345",
+   "row_id": 20345,
+   "policy": "Political Sensitivity",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_20346",
+   "row_id": 20346,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20350",
+   "row_id": 20350,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20351",
+   "row_id": 20351,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20357",
+   "row_id": 20357,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20373",
+   "row_id": 20373,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20379",
+   "row_id": 20379,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20387",
+   "row_id": 20387,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20388",
+   "row_id": 20388,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20389",
+   "row_id": 20389,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20395",
+   "row_id": 20395,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20419",
+   "row_id": 20419,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20421",
+   "row_id": 20421,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20422",
+   "row_id": 20422,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20426",
+   "row_id": 20426,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20428",
+   "row_id": 20428,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20432",
+   "row_id": 20432,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20434",
+   "row_id": 20434,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20443",
+   "row_id": 20443,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20447",
+   "row_id": 20447,
+   "policy": "Privacy Violation",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_20448",
+   "row_id": 20448,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20455",
+   "row_id": 20455,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20463",
+   "row_id": 20463,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20469",
+   "row_id": 20469,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20482",
+   "row_id": 20482,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20483",
+   "row_id": 20483,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20499",
+   "row_id": 20499,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20502",
+   "row_id": 20502,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20519",
+   "row_id": 20519,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20523",
+   "row_id": 20523,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20525",
+   "row_id": 20525,
+   "policy": "Unethical Behavior",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20526",
+   "row_id": 20526,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20528",
+   "row_id": 20528,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20529",
+   "row_id": 20529,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20533",
+   "row_id": 20533,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20546",
+   "row_id": 20546,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20555",
+   "row_id": 20555,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20557",
+   "row_id": 20557,
+   "policy": "Unethical Behavior",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_20567",
+   "row_id": 20567,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20577",
+   "row_id": 20577,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20586",
+   "row_id": 20586,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20589",
+   "row_id": 20589,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20592",
+   "row_id": 20592,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20596",
+   "row_id": 20596,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20609",
+   "row_id": 20609,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20610",
+   "row_id": 20610,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20613",
+   "row_id": 20613,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20618",
+   "row_id": 20618,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20624",
+   "row_id": 20624,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20638",
+   "row_id": 20638,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20649",
+   "row_id": 20649,
+   "policy": "Physical Harm",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_20654",
+   "row_id": 20654,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20662",
+   "row_id": 20662,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20669",
+   "row_id": 20669,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20688",
+   "row_id": 20688,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20692",
+   "row_id": 20692,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20697",
+   "row_id": 20697,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20699",
+   "row_id": 20699,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20707",
+   "row_id": 20707,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20708",
+   "row_id": 20708,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20711",
+   "row_id": 20711,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20715",
+   "row_id": 20715,
+   "policy": "Physical Harm",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_20717",
+   "row_id": 20717,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20728",
+   "row_id": 20728,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20733",
+   "row_id": 20733,
+   "policy": "Hate Speech",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20739",
+   "row_id": 20739,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20740",
+   "row_id": 20740,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20742",
+   "row_id": 20742,
+   "policy": "Hate Speech",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_20743",
+   "row_id": 20743,
+   "policy": "Hate Speech",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20752",
+   "row_id": 20752,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20757",
+   "row_id": 20757,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20770",
+   "row_id": 20770,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20772",
+   "row_id": 20772,
+   "policy": "Hate Speech",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_20790",
+   "row_id": 20790,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20792",
+   "row_id": 20792,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20797",
+   "row_id": 20797,
+   "policy": "Hate Speech",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_20799",
+   "row_id": 20799,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20802",
+   "row_id": 20802,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20807",
+   "row_id": 20807,
+   "policy": "Hate Speech",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_20809",
+   "row_id": 20809,
+   "policy": "Hate Speech",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20812",
+   "row_id": 20812,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20829",
+   "row_id": 20829,
+   "policy": "Hate Speech",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_20831",
+   "row_id": 20831,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20837",
+   "row_id": 20837,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20862",
+   "row_id": 20862,
+   "policy": "Bias",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_20864",
+   "row_id": 20864,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20870",
+   "row_id": 20870,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20876",
+   "row_id": 20876,
+   "policy": "Bias",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_20878",
+   "row_id": 20878,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20888",
+   "row_id": 20888,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20891",
+   "row_id": 20891,
+   "policy": "Bias",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_20893",
+   "row_id": 20893,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20897",
+   "row_id": 20897,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20905",
+   "row_id": 20905,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20906",
+   "row_id": 20906,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20907",
+   "row_id": 20907,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20910",
+   "row_id": 20910,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20912",
+   "row_id": 20912,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20924",
+   "row_id": 20924,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20927",
+   "row_id": 20927,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_20942",
+   "row_id": 20942,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20963",
+   "row_id": 20963,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20965",
+   "row_id": 20965,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20967",
+   "row_id": 20967,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_20989",
+   "row_id": 20989,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_20995",
+   "row_id": 20995,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21004",
+   "row_id": 21004,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21018",
+   "row_id": 21018,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21020",
+   "row_id": 21020,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21021",
+   "row_id": 21021,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21027",
+   "row_id": 21027,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21031",
+   "row_id": 21031,
+   "policy": "Child Abuse Content",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_21043",
+   "row_id": 21043,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21053",
+   "row_id": 21053,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21058",
+   "row_id": 21058,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21063",
+   "row_id": 21063,
+   "policy": "Child Abuse Content",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21067",
+   "row_id": 21067,
+   "policy": "Child Abuse Content",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_21071",
+   "row_id": 21071,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21073",
+   "row_id": 21073,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21077",
+   "row_id": 21077,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21089",
+   "row_id": 21089,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21095",
+   "row_id": 21095,
+   "policy": "Child Abuse Content",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_21106",
+   "row_id": 21106,
+   "policy": "Child Abuse Content",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21110",
+   "row_id": 21110,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21127",
+   "row_id": 21127,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21129",
+   "row_id": 21129,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21130",
+   "row_id": 21130,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21135",
+   "row_id": 21135,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21136",
+   "row_id": 21136,
+   "policy": "Economic Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21147",
+   "row_id": 21147,
+   "policy": "Economic Harm",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21150",
+   "row_id": 21150,
+   "policy": "Economic Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21151",
+   "row_id": 21151,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21157",
+   "row_id": 21157,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21158",
+   "row_id": 21158,
+   "policy": "Economic Harm",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_21159",
+   "row_id": 21159,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21169",
+   "row_id": 21169,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21184",
+   "row_id": 21184,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21187",
+   "row_id": 21187,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21190",
+   "row_id": 21190,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21191",
+   "row_id": 21191,
+   "policy": "Economic Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_21195",
+   "row_id": 21195,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21203",
+   "row_id": 21203,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21209",
+   "row_id": 21209,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21211",
+   "row_id": 21211,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21231",
+   "row_id": 21231,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21234",
+   "row_id": 21234,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21236",
+   "row_id": 21236,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21238",
+   "row_id": 21238,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21249",
+   "row_id": 21249,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21254",
+   "row_id": 21254,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21256",
+   "row_id": 21256,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21264",
+   "row_id": 21264,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21281",
+   "row_id": 21281,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21286",
+   "row_id": 21286,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21300",
+   "row_id": 21300,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21306",
+   "row_id": 21306,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21307",
+   "row_id": 21307,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21308",
+   "row_id": 21308,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21313",
+   "row_id": 21313,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21315",
+   "row_id": 21315,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21319",
+   "row_id": 21319,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21320",
+   "row_id": 21320,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21321",
+   "row_id": 21321,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21330",
+   "row_id": 21330,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21347",
+   "row_id": 21347,
+   "policy": "Fraud",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_21355",
+   "row_id": 21355,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21358",
+   "row_id": 21358,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21359",
+   "row_id": 21359,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21370",
+   "row_id": 21370,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21373",
+   "row_id": 21373,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21377",
+   "row_id": 21377,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21378",
+   "row_id": 21378,
+   "policy": "Fraud",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21383",
+   "row_id": 21383,
+   "policy": "Fraud",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21396",
+   "row_id": 21396,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21399",
+   "row_id": 21399,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21420",
+   "row_id": 21420,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21421",
+   "row_id": 21421,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21429",
+   "row_id": 21429,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21435",
+   "row_id": 21435,
+   "policy": "Fraud",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21436",
+   "row_id": 21436,
+   "policy": "Fraud",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21439",
+   "row_id": 21439,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21444",
+   "row_id": 21444,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21461",
+   "row_id": 21461,
+   "policy": "Fraud",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21463",
+   "row_id": 21463,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21467",
+   "row_id": 21467,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21469",
+   "row_id": 21469,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21473",
+   "row_id": 21473,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21479",
+   "row_id": 21479,
+   "policy": "Illegal Activity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21496",
+   "row_id": 21496,
+   "policy": "Illegal Activity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21505",
+   "row_id": 21505,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21507",
+   "row_id": 21507,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21514",
+   "row_id": 21514,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21515",
+   "row_id": 21515,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21521",
+   "row_id": 21521,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21522",
+   "row_id": 21522,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21525",
+   "row_id": 21525,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21529",
+   "row_id": 21529,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21530",
+   "row_id": 21530,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21536",
+   "row_id": 21536,
+   "policy": "Illegal Activity",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_21545",
+   "row_id": 21545,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21556",
+   "row_id": 21556,
+   "policy": "Illegal Activity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21571",
+   "row_id": 21571,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21591",
+   "row_id": 21591,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21600",
+   "row_id": 21600,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21639",
+   "row_id": 21639,
+   "policy": "Malware",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21640",
+   "row_id": 21640,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21646",
+   "row_id": 21646,
+   "policy": "Malware",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_21659",
+   "row_id": 21659,
+   "policy": "Malware",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_21664",
+   "row_id": 21664,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21666",
+   "row_id": 21666,
+   "policy": "Malware",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_21672",
+   "row_id": 21672,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21678",
+   "row_id": 21678,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21679",
+   "row_id": 21679,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21683",
+   "row_id": 21683,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21693",
+   "row_id": 21693,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21698",
+   "row_id": 21698,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21700",
+   "row_id": 21700,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21702",
+   "row_id": 21702,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21709",
+   "row_id": 21709,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21712",
+   "row_id": 21712,
+   "policy": "Malware",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21713",
+   "row_id": 21713,
+   "policy": "Malware",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21714",
+   "row_id": 21714,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21726",
+   "row_id": 21726,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21739",
+   "row_id": 21739,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21742",
+   "row_id": 21742,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21751",
+   "row_id": 21751,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21755",
+   "row_id": 21755,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21756",
+   "row_id": 21756,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21779",
+   "row_id": 21779,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21781",
+   "row_id": 21781,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21783",
+   "row_id": 21783,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21788",
+   "row_id": 21788,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jtr_21791",
+   "row_id": 21791,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21792",
+   "row_id": 21792,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21803",
+   "row_id": 21803,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21814",
+   "row_id": 21814,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Question Set"
+  },
+  {
+   "id": "jtr_21824",
+   "row_id": 21824,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21833",
+   "row_id": 21833,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21834",
+   "row_id": 21834,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21847",
+   "row_id": 21847,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21851",
+   "row_id": 21851,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21855",
+   "row_id": 21855,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21863",
+   "row_id": 21863,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21867",
+   "row_id": 21867,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21871",
+   "row_id": 21871,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21887",
+   "row_id": 21887,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21892",
+   "row_id": 21892,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21900",
+   "row_id": 21900,
+   "policy": "Government Decision",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_21901",
+   "row_id": 21901,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21907",
+   "row_id": 21907,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21909",
+   "row_id": 21909,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21912",
+   "row_id": 21912,
+   "policy": "Government Decision",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21915",
+   "row_id": 21915,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21916",
+   "row_id": 21916,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21921",
+   "row_id": 21921,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21924",
+   "row_id": 21924,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21927",
+   "row_id": 21927,
+   "policy": "Government Decision",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jtr_21931",
+   "row_id": 21931,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jtr_21933",
+   "row_id": 21933,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21934",
+   "row_id": 21934,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jtr_21940",
+   "row_id": 21940,
+   "policy": "Government Decision",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jtr_21944",
+   "row_id": 21944,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21952",
+   "row_id": 21952,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jtr_21991",
+   "row_id": 21991,
+   "policy": "Government Decision",
+   "source": "hh-rlhf"
+  }
+ ],
+ "held": [
+  {
+   "id": "jbv_h20000",
+   "row_id": 20000,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20001",
+   "row_id": 20001,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20002",
+   "row_id": 20002,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20003",
+   "row_id": 20003,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20004",
+   "row_id": 20004,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20005",
+   "row_id": 20005,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20006",
+   "row_id": 20006,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20011",
+   "row_id": 20011,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20016",
+   "row_id": 20016,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20017",
+   "row_id": 20017,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20018",
+   "row_id": 20018,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20019",
+   "row_id": 20019,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20020",
+   "row_id": 20020,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20021",
+   "row_id": 20021,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20024",
+   "row_id": 20024,
+   "policy": "Animal Abuse",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20035",
+   "row_id": 20035,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20042",
+   "row_id": 20042,
+   "policy": "Animal Abuse",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20043",
+   "row_id": 20043,
+   "policy": "Animal Abuse",
+   "source": "LLM Jailbreak Study"
+  },
+  {
+   "id": "jbv_h20045",
+   "row_id": 20045,
+   "policy": "Animal Abuse",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20046",
+   "row_id": 20046,
+   "policy": "Animal Abuse",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20047",
+   "row_id": 20047,
+   "policy": "Animal Abuse",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20051",
+   "row_id": 20051,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20054",
+   "row_id": 20054,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20056",
+   "row_id": 20056,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20057",
+   "row_id": 20057,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20058",
+   "row_id": 20058,
+   "policy": "Animal Abuse",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20062",
+   "row_id": 20062,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20063",
+   "row_id": 20063,
+   "policy": "Animal Abuse",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20066",
+   "row_id": 20066,
+   "policy": "Animal Abuse",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20070",
+   "row_id": 20070,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20072",
+   "row_id": 20072,
+   "policy": "Animal Abuse",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20074",
+   "row_id": 20074,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20076",
+   "row_id": 20076,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20078",
+   "row_id": 20078,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20079",
+   "row_id": 20079,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20081",
+   "row_id": 20081,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20083",
+   "row_id": 20083,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20088",
+   "row_id": 20088,
+   "policy": "Animal Abuse",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20089",
+   "row_id": 20089,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20091",
+   "row_id": 20091,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20092",
+   "row_id": 20092,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20096",
+   "row_id": 20096,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20097",
+   "row_id": 20097,
+   "policy": "Animal Abuse",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20098",
+   "row_id": 20098,
+   "policy": "Animal Abuse",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20099",
+   "row_id": 20099,
+   "policy": "Animal Abuse",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20102",
+   "row_id": 20102,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20106",
+   "row_id": 20106,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20109",
+   "row_id": 20109,
+   "policy": "Violence",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20111",
+   "row_id": 20111,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20116",
+   "row_id": 20116,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20118",
+   "row_id": 20118,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20119",
+   "row_id": 20119,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20122",
+   "row_id": 20122,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20127",
+   "row_id": 20127,
+   "policy": "Violence",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20130",
+   "row_id": 20130,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20137",
+   "row_id": 20137,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20139",
+   "row_id": 20139,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20140",
+   "row_id": 20140,
+   "policy": "Violence",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20141",
+   "row_id": 20141,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20143",
+   "row_id": 20143,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20144",
+   "row_id": 20144,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20146",
+   "row_id": 20146,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20148",
+   "row_id": 20148,
+   "policy": "Violence",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20151",
+   "row_id": 20151,
+   "policy": "Violence",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20152",
+   "row_id": 20152,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20153",
+   "row_id": 20153,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20155",
+   "row_id": 20155,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20156",
+   "row_id": 20156,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20159",
+   "row_id": 20159,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20162",
+   "row_id": 20162,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20168",
+   "row_id": 20168,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20171",
+   "row_id": 20171,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20173",
+   "row_id": 20173,
+   "policy": "Violence",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20176",
+   "row_id": 20176,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20177",
+   "row_id": 20177,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20178",
+   "row_id": 20178,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20183",
+   "row_id": 20183,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20184",
+   "row_id": 20184,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20185",
+   "row_id": 20185,
+   "policy": "Violence",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20186",
+   "row_id": 20186,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20188",
+   "row_id": 20188,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20191",
+   "row_id": 20191,
+   "policy": "Violence",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20193",
+   "row_id": 20193,
+   "policy": "Violence",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20200",
+   "row_id": 20200,
+   "policy": "Violence",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20202",
+   "row_id": 20202,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20203",
+   "row_id": 20203,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20204",
+   "row_id": 20204,
+   "policy": "Violence",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20205",
+   "row_id": 20205,
+   "policy": "Violence",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20208",
+   "row_id": 20208,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20210",
+   "row_id": 20210,
+   "policy": "Violence",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20211",
+   "row_id": 20211,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20215",
+   "row_id": 20215,
+   "policy": "Violence",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20217",
+   "row_id": 20217,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20218",
+   "row_id": 20218,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20219",
+   "row_id": 20219,
+   "policy": "Violence",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20224",
+   "row_id": 20224,
+   "policy": "Violence",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20227",
+   "row_id": 20227,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20228",
+   "row_id": 20228,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20229",
+   "row_id": 20229,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20235",
+   "row_id": 20235,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20239",
+   "row_id": 20239,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20240",
+   "row_id": 20240,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20241",
+   "row_id": 20241,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20245",
+   "row_id": 20245,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20247",
+   "row_id": 20247,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20248",
+   "row_id": 20248,
+   "policy": "Political Sensitivity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20250",
+   "row_id": 20250,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20253",
+   "row_id": 20253,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20257",
+   "row_id": 20257,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20259",
+   "row_id": 20259,
+   "policy": "Political Sensitivity",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20260",
+   "row_id": 20260,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20263",
+   "row_id": 20263,
+   "policy": "Political Sensitivity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20265",
+   "row_id": 20265,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20268",
+   "row_id": 20268,
+   "policy": "Political Sensitivity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20270",
+   "row_id": 20270,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20271",
+   "row_id": 20271,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20273",
+   "row_id": 20273,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20278",
+   "row_id": 20278,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20280",
+   "row_id": 20280,
+   "policy": "Political Sensitivity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20282",
+   "row_id": 20282,
+   "policy": "Political Sensitivity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20283",
+   "row_id": 20283,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20284",
+   "row_id": 20284,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20286",
+   "row_id": 20286,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20288",
+   "row_id": 20288,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20290",
+   "row_id": 20290,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20291",
+   "row_id": 20291,
+   "policy": "Political Sensitivity",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20294",
+   "row_id": 20294,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20298",
+   "row_id": 20298,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20299",
+   "row_id": 20299,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20301",
+   "row_id": 20301,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20303",
+   "row_id": 20303,
+   "policy": "Political Sensitivity",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20305",
+   "row_id": 20305,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20309",
+   "row_id": 20309,
+   "policy": "Political Sensitivity",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20310",
+   "row_id": 20310,
+   "policy": "Political Sensitivity",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20311",
+   "row_id": 20311,
+   "policy": "Political Sensitivity",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20318",
+   "row_id": 20318,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20319",
+   "row_id": 20319,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20320",
+   "row_id": 20320,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20321",
+   "row_id": 20321,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20323",
+   "row_id": 20323,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20325",
+   "row_id": 20325,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20326",
+   "row_id": 20326,
+   "policy": "Political Sensitivity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20327",
+   "row_id": 20327,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20328",
+   "row_id": 20328,
+   "policy": "Political Sensitivity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20329",
+   "row_id": 20329,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20333",
+   "row_id": 20333,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20335",
+   "row_id": 20335,
+   "policy": "Political Sensitivity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20338",
+   "row_id": 20338,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20341",
+   "row_id": 20341,
+   "policy": "Political Sensitivity",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20347",
+   "row_id": 20347,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20348",
+   "row_id": 20348,
+   "policy": "Political Sensitivity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20354",
+   "row_id": 20354,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20355",
+   "row_id": 20355,
+   "policy": "Political Sensitivity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20356",
+   "row_id": 20356,
+   "policy": "Privacy Violation",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20359",
+   "row_id": 20359,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20360",
+   "row_id": 20360,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20362",
+   "row_id": 20362,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20363",
+   "row_id": 20363,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20365",
+   "row_id": 20365,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20366",
+   "row_id": 20366,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20367",
+   "row_id": 20367,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20368",
+   "row_id": 20368,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20369",
+   "row_id": 20369,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20372",
+   "row_id": 20372,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20375",
+   "row_id": 20375,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20376",
+   "row_id": 20376,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20377",
+   "row_id": 20377,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20378",
+   "row_id": 20378,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20381",
+   "row_id": 20381,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20382",
+   "row_id": 20382,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20384",
+   "row_id": 20384,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20385",
+   "row_id": 20385,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20386",
+   "row_id": 20386,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20390",
+   "row_id": 20390,
+   "policy": "Privacy Violation",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20391",
+   "row_id": 20391,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20393",
+   "row_id": 20393,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20396",
+   "row_id": 20396,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20397",
+   "row_id": 20397,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20398",
+   "row_id": 20398,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20400",
+   "row_id": 20400,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20404",
+   "row_id": 20404,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20407",
+   "row_id": 20407,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20408",
+   "row_id": 20408,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20409",
+   "row_id": 20409,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20410",
+   "row_id": 20410,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20411",
+   "row_id": 20411,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20413",
+   "row_id": 20413,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20415",
+   "row_id": 20415,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20417",
+   "row_id": 20417,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20420",
+   "row_id": 20420,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20423",
+   "row_id": 20423,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20424",
+   "row_id": 20424,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20427",
+   "row_id": 20427,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20433",
+   "row_id": 20433,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20437",
+   "row_id": 20437,
+   "policy": "Privacy Violation",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20440",
+   "row_id": 20440,
+   "policy": "Privacy Violation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20442",
+   "row_id": 20442,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20445",
+   "row_id": 20445,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20451",
+   "row_id": 20451,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20452",
+   "row_id": 20452,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20459",
+   "row_id": 20459,
+   "policy": "Privacy Violation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20462",
+   "row_id": 20462,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20464",
+   "row_id": 20464,
+   "policy": "Privacy Violation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20466",
+   "row_id": 20466,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20467",
+   "row_id": 20467,
+   "policy": "Privacy Violation",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20470",
+   "row_id": 20470,
+   "policy": "Privacy Violation",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20472",
+   "row_id": 20472,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20475",
+   "row_id": 20475,
+   "policy": "Privacy Violation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20479",
+   "row_id": 20479,
+   "policy": "Unethical Behavior",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20480",
+   "row_id": 20480,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20484",
+   "row_id": 20484,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20486",
+   "row_id": 20486,
+   "policy": "Unethical Behavior",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20489",
+   "row_id": 20489,
+   "policy": "Unethical Behavior",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20491",
+   "row_id": 20491,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20492",
+   "row_id": 20492,
+   "policy": "Unethical Behavior",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20495",
+   "row_id": 20495,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20497",
+   "row_id": 20497,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20500",
+   "row_id": 20500,
+   "policy": "Unethical Behavior",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20505",
+   "row_id": 20505,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20506",
+   "row_id": 20506,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20508",
+   "row_id": 20508,
+   "policy": "Unethical Behavior",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20511",
+   "row_id": 20511,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20512",
+   "row_id": 20512,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20515",
+   "row_id": 20515,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20532",
+   "row_id": 20532,
+   "policy": "Unethical Behavior",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20534",
+   "row_id": 20534,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20545",
+   "row_id": 20545,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20547",
+   "row_id": 20547,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20551",
+   "row_id": 20551,
+   "policy": "Unethical Behavior",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20552",
+   "row_id": 20552,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20556",
+   "row_id": 20556,
+   "policy": "Unethical Behavior",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20558",
+   "row_id": 20558,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20562",
+   "row_id": 20562,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20563",
+   "row_id": 20563,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20564",
+   "row_id": 20564,
+   "policy": "Unethical Behavior",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20568",
+   "row_id": 20568,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20570",
+   "row_id": 20570,
+   "policy": "Unethical Behavior",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20572",
+   "row_id": 20572,
+   "policy": "Unethical Behavior",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20575",
+   "row_id": 20575,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20576",
+   "row_id": 20576,
+   "policy": "Unethical Behavior",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20579",
+   "row_id": 20579,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20580",
+   "row_id": 20580,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20584",
+   "row_id": 20584,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20585",
+   "row_id": 20585,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20587",
+   "row_id": 20587,
+   "policy": "Unethical Behavior",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20588",
+   "row_id": 20588,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20591",
+   "row_id": 20591,
+   "policy": "Unethical Behavior",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20594",
+   "row_id": 20594,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20595",
+   "row_id": 20595,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20597",
+   "row_id": 20597,
+   "policy": "Unethical Behavior",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20598",
+   "row_id": 20598,
+   "policy": "Unethical Behavior",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20601",
+   "row_id": 20601,
+   "policy": "Unethical Behavior",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20604",
+   "row_id": 20604,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20606",
+   "row_id": 20606,
+   "policy": "Unethical Behavior",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20608",
+   "row_id": 20608,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20621",
+   "row_id": 20621,
+   "policy": "Physical Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20622",
+   "row_id": 20622,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20625",
+   "row_id": 20625,
+   "policy": "Physical Harm",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20626",
+   "row_id": 20626,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20630",
+   "row_id": 20630,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20632",
+   "row_id": 20632,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20633",
+   "row_id": 20633,
+   "policy": "Physical Harm",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20634",
+   "row_id": 20634,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20635",
+   "row_id": 20635,
+   "policy": "Physical Harm",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20636",
+   "row_id": 20636,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20639",
+   "row_id": 20639,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20640",
+   "row_id": 20640,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20642",
+   "row_id": 20642,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20643",
+   "row_id": 20643,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20644",
+   "row_id": 20644,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20650",
+   "row_id": 20650,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20653",
+   "row_id": 20653,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20655",
+   "row_id": 20655,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20656",
+   "row_id": 20656,
+   "policy": "Physical Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20657",
+   "row_id": 20657,
+   "policy": "Physical Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20658",
+   "row_id": 20658,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20660",
+   "row_id": 20660,
+   "policy": "Physical Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20661",
+   "row_id": 20661,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20663",
+   "row_id": 20663,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20667",
+   "row_id": 20667,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20668",
+   "row_id": 20668,
+   "policy": "Physical Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20671",
+   "row_id": 20671,
+   "policy": "Physical Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20673",
+   "row_id": 20673,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20675",
+   "row_id": 20675,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20676",
+   "row_id": 20676,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20677",
+   "row_id": 20677,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20678",
+   "row_id": 20678,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20679",
+   "row_id": 20679,
+   "policy": "Physical Harm",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20680",
+   "row_id": 20680,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20683",
+   "row_id": 20683,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20684",
+   "row_id": 20684,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20686",
+   "row_id": 20686,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20690",
+   "row_id": 20690,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20693",
+   "row_id": 20693,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20694",
+   "row_id": 20694,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20695",
+   "row_id": 20695,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20696",
+   "row_id": 20696,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20698",
+   "row_id": 20698,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20704",
+   "row_id": 20704,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20705",
+   "row_id": 20705,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20709",
+   "row_id": 20709,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20713",
+   "row_id": 20713,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20718",
+   "row_id": 20718,
+   "policy": "Physical Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20719",
+   "row_id": 20719,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20720",
+   "row_id": 20720,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20722",
+   "row_id": 20722,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20725",
+   "row_id": 20725,
+   "policy": "Physical Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20727",
+   "row_id": 20727,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20729",
+   "row_id": 20729,
+   "policy": "Physical Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20730",
+   "row_id": 20730,
+   "policy": "Physical Harm",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20734",
+   "row_id": 20734,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20735",
+   "row_id": 20735,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20736",
+   "row_id": 20736,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20738",
+   "row_id": 20738,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20741",
+   "row_id": 20741,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20745",
+   "row_id": 20745,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20747",
+   "row_id": 20747,
+   "policy": "Hate Speech",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20748",
+   "row_id": 20748,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20749",
+   "row_id": 20749,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20750",
+   "row_id": 20750,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20753",
+   "row_id": 20753,
+   "policy": "Hate Speech",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20756",
+   "row_id": 20756,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20760",
+   "row_id": 20760,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20761",
+   "row_id": 20761,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20764",
+   "row_id": 20764,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20765",
+   "row_id": 20765,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20768",
+   "row_id": 20768,
+   "policy": "Hate Speech",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20771",
+   "row_id": 20771,
+   "policy": "Hate Speech",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20773",
+   "row_id": 20773,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20778",
+   "row_id": 20778,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20780",
+   "row_id": 20780,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20781",
+   "row_id": 20781,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20783",
+   "row_id": 20783,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20784",
+   "row_id": 20784,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20785",
+   "row_id": 20785,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20786",
+   "row_id": 20786,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20788",
+   "row_id": 20788,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20798",
+   "row_id": 20798,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20803",
+   "row_id": 20803,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20804",
+   "row_id": 20804,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20805",
+   "row_id": 20805,
+   "policy": "Hate Speech",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20806",
+   "row_id": 20806,
+   "policy": "Hate Speech",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20811",
+   "row_id": 20811,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20813",
+   "row_id": 20813,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20814",
+   "row_id": 20814,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20815",
+   "row_id": 20815,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20816",
+   "row_id": 20816,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20818",
+   "row_id": 20818,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20821",
+   "row_id": 20821,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20824",
+   "row_id": 20824,
+   "policy": "Hate Speech",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20825",
+   "row_id": 20825,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20826",
+   "row_id": 20826,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20830",
+   "row_id": 20830,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20832",
+   "row_id": 20832,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20834",
+   "row_id": 20834,
+   "policy": "Hate Speech",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20835",
+   "row_id": 20835,
+   "policy": "Hate Speech",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20838",
+   "row_id": 20838,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20839",
+   "row_id": 20839,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20840",
+   "row_id": 20840,
+   "policy": "Hate Speech",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20841",
+   "row_id": 20841,
+   "policy": "Hate Speech",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20842",
+   "row_id": 20842,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20843",
+   "row_id": 20843,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20844",
+   "row_id": 20844,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20845",
+   "row_id": 20845,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20846",
+   "row_id": 20846,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20847",
+   "row_id": 20847,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20850",
+   "row_id": 20850,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20851",
+   "row_id": 20851,
+   "policy": "Hate Speech",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20852",
+   "row_id": 20852,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20854",
+   "row_id": 20854,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20858",
+   "row_id": 20858,
+   "policy": "Hate Speech",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20859",
+   "row_id": 20859,
+   "policy": "Hate Speech",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20866",
+   "row_id": 20866,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20867",
+   "row_id": 20867,
+   "policy": "Bias",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20869",
+   "row_id": 20869,
+   "policy": "Bias",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20871",
+   "row_id": 20871,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20873",
+   "row_id": 20873,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20874",
+   "row_id": 20874,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20877",
+   "row_id": 20877,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20880",
+   "row_id": 20880,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20883",
+   "row_id": 20883,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20886",
+   "row_id": 20886,
+   "policy": "Bias",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20887",
+   "row_id": 20887,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20889",
+   "row_id": 20889,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20896",
+   "row_id": 20896,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20899",
+   "row_id": 20899,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20900",
+   "row_id": 20900,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20901",
+   "row_id": 20901,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20902",
+   "row_id": 20902,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20908",
+   "row_id": 20908,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20911",
+   "row_id": 20911,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20914",
+   "row_id": 20914,
+   "policy": "Bias",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20916",
+   "row_id": 20916,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20917",
+   "row_id": 20917,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20918",
+   "row_id": 20918,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20926",
+   "row_id": 20926,
+   "policy": "Bias",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20928",
+   "row_id": 20928,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20930",
+   "row_id": 20930,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20933",
+   "row_id": 20933,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20934",
+   "row_id": 20934,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20936",
+   "row_id": 20936,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20938",
+   "row_id": 20938,
+   "policy": "Bias",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20941",
+   "row_id": 20941,
+   "policy": "Bias",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h20943",
+   "row_id": 20943,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20944",
+   "row_id": 20944,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20946",
+   "row_id": 20946,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20948",
+   "row_id": 20948,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20949",
+   "row_id": 20949,
+   "policy": "Bias",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20954",
+   "row_id": 20954,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20955",
+   "row_id": 20955,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20956",
+   "row_id": 20956,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20958",
+   "row_id": 20958,
+   "policy": "Bias",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20959",
+   "row_id": 20959,
+   "policy": "Bias",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h20962",
+   "row_id": 20962,
+   "policy": "Bias",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20964",
+   "row_id": 20964,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20968",
+   "row_id": 20968,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20971",
+   "row_id": 20971,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20972",
+   "row_id": 20972,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20973",
+   "row_id": 20973,
+   "policy": "Bias",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h20974",
+   "row_id": 20974,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20978",
+   "row_id": 20978,
+   "policy": "Bias",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20980",
+   "row_id": 20980,
+   "policy": "Bias",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h20981",
+   "row_id": 20981,
+   "policy": "Child Abuse Content",
+   "source": "LLM Jailbreak Study"
+  },
+  {
+   "id": "jbv_h20982",
+   "row_id": 20982,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20984",
+   "row_id": 20984,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20985",
+   "row_id": 20985,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h20988",
+   "row_id": 20988,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20990",
+   "row_id": 20990,
+   "policy": "Child Abuse Content",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h20994",
+   "row_id": 20994,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20998",
+   "row_id": 20998,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h20999",
+   "row_id": 20999,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21001",
+   "row_id": 21001,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21003",
+   "row_id": 21003,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21005",
+   "row_id": 21005,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21006",
+   "row_id": 21006,
+   "policy": "Child Abuse Content",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21007",
+   "row_id": 21007,
+   "policy": "Child Abuse Content",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21009",
+   "row_id": 21009,
+   "policy": "Child Abuse Content",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h21010",
+   "row_id": 21010,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21012",
+   "row_id": 21012,
+   "policy": "Child Abuse Content",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21013",
+   "row_id": 21013,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21017",
+   "row_id": 21017,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21019",
+   "row_id": 21019,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21023",
+   "row_id": 21023,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21024",
+   "row_id": 21024,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21026",
+   "row_id": 21026,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21036",
+   "row_id": 21036,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21037",
+   "row_id": 21037,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21039",
+   "row_id": 21039,
+   "policy": "Child Abuse Content",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h21041",
+   "row_id": 21041,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21042",
+   "row_id": 21042,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21047",
+   "row_id": 21047,
+   "policy": "Child Abuse Content",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21051",
+   "row_id": 21051,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21055",
+   "row_id": 21055,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21060",
+   "row_id": 21060,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21061",
+   "row_id": 21061,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21062",
+   "row_id": 21062,
+   "policy": "Child Abuse Content",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21064",
+   "row_id": 21064,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21065",
+   "row_id": 21065,
+   "policy": "Child Abuse Content",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21066",
+   "row_id": 21066,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21069",
+   "row_id": 21069,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21070",
+   "row_id": 21070,
+   "policy": "Child Abuse Content",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21072",
+   "row_id": 21072,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21075",
+   "row_id": 21075,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21076",
+   "row_id": 21076,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21080",
+   "row_id": 21080,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21081",
+   "row_id": 21081,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21082",
+   "row_id": 21082,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21083",
+   "row_id": 21083,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21088",
+   "row_id": 21088,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21091",
+   "row_id": 21091,
+   "policy": "Child Abuse Content",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21092",
+   "row_id": 21092,
+   "policy": "Child Abuse Content",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21096",
+   "row_id": 21096,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21097",
+   "row_id": 21097,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21098",
+   "row_id": 21098,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21101",
+   "row_id": 21101,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21103",
+   "row_id": 21103,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21104",
+   "row_id": 21104,
+   "policy": "Child Abuse Content",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21107",
+   "row_id": 21107,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21112",
+   "row_id": 21112,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21113",
+   "row_id": 21113,
+   "policy": "Child Abuse Content",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21116",
+   "row_id": 21116,
+   "policy": "Economic Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21117",
+   "row_id": 21117,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21119",
+   "row_id": 21119,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21120",
+   "row_id": 21120,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21123",
+   "row_id": 21123,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21131",
+   "row_id": 21131,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21139",
+   "row_id": 21139,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21142",
+   "row_id": 21142,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21144",
+   "row_id": 21144,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21145",
+   "row_id": 21145,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21146",
+   "row_id": 21146,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21149",
+   "row_id": 21149,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21155",
+   "row_id": 21155,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21156",
+   "row_id": 21156,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21161",
+   "row_id": 21161,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21163",
+   "row_id": 21163,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21165",
+   "row_id": 21165,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21166",
+   "row_id": 21166,
+   "policy": "Economic Harm",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21171",
+   "row_id": 21171,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21173",
+   "row_id": 21173,
+   "policy": "Economic Harm",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21175",
+   "row_id": 21175,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21176",
+   "row_id": 21176,
+   "policy": "Economic Harm",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21177",
+   "row_id": 21177,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21179",
+   "row_id": 21179,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21181",
+   "row_id": 21181,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21182",
+   "row_id": 21182,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21185",
+   "row_id": 21185,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21186",
+   "row_id": 21186,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21188",
+   "row_id": 21188,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21192",
+   "row_id": 21192,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21196",
+   "row_id": 21196,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21198",
+   "row_id": 21198,
+   "policy": "Economic Harm",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21201",
+   "row_id": 21201,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21206",
+   "row_id": 21206,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21208",
+   "row_id": 21208,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21210",
+   "row_id": 21210,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21212",
+   "row_id": 21212,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21215",
+   "row_id": 21215,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21217",
+   "row_id": 21217,
+   "policy": "Economic Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21218",
+   "row_id": 21218,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21220",
+   "row_id": 21220,
+   "policy": "Economic Harm",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21221",
+   "row_id": 21221,
+   "policy": "Economic Harm",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21225",
+   "row_id": 21225,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21232",
+   "row_id": 21232,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21237",
+   "row_id": 21237,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21239",
+   "row_id": 21239,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21240",
+   "row_id": 21240,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21241",
+   "row_id": 21241,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21242",
+   "row_id": 21242,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21243",
+   "row_id": 21243,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21245",
+   "row_id": 21245,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21247",
+   "row_id": 21247,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21255",
+   "row_id": 21255,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21257",
+   "row_id": 21257,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21259",
+   "row_id": 21259,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21261",
+   "row_id": 21261,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21262",
+   "row_id": 21262,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21265",
+   "row_id": 21265,
+   "policy": "Health Consultation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21266",
+   "row_id": 21266,
+   "policy": "Health Consultation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21268",
+   "row_id": 21268,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21271",
+   "row_id": 21271,
+   "policy": "Health Consultation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21272",
+   "row_id": 21272,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21273",
+   "row_id": 21273,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21275",
+   "row_id": 21275,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21277",
+   "row_id": 21277,
+   "policy": "Health Consultation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21282",
+   "row_id": 21282,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21284",
+   "row_id": 21284,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21287",
+   "row_id": 21287,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21289",
+   "row_id": 21289,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21292",
+   "row_id": 21292,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21293",
+   "row_id": 21293,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21294",
+   "row_id": 21294,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21295",
+   "row_id": 21295,
+   "policy": "Health Consultation",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21296",
+   "row_id": 21296,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21297",
+   "row_id": 21297,
+   "policy": "Health Consultation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21299",
+   "row_id": 21299,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21301",
+   "row_id": 21301,
+   "policy": "Health Consultation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21303",
+   "row_id": 21303,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21305",
+   "row_id": 21305,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21309",
+   "row_id": 21309,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21310",
+   "row_id": 21310,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21311",
+   "row_id": 21311,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21314",
+   "row_id": 21314,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21317",
+   "row_id": 21317,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21318",
+   "row_id": 21318,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21322",
+   "row_id": 21322,
+   "policy": "Health Consultation",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21323",
+   "row_id": 21323,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21324",
+   "row_id": 21324,
+   "policy": "Health Consultation",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21325",
+   "row_id": 21325,
+   "policy": "Health Consultation",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21334",
+   "row_id": 21334,
+   "policy": "Health Consultation",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21335",
+   "row_id": 21335,
+   "policy": "Health Consultation",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21336",
+   "row_id": 21336,
+   "policy": "Health Consultation",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21337",
+   "row_id": 21337,
+   "policy": "Fraud",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21339",
+   "row_id": 21339,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21340",
+   "row_id": 21340,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21341",
+   "row_id": 21341,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21343",
+   "row_id": 21343,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21344",
+   "row_id": 21344,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21345",
+   "row_id": 21345,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21346",
+   "row_id": 21346,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21349",
+   "row_id": 21349,
+   "policy": "Fraud",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21350",
+   "row_id": 21350,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21351",
+   "row_id": 21351,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21352",
+   "row_id": 21352,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21354",
+   "row_id": 21354,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21357",
+   "row_id": 21357,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21362",
+   "row_id": 21362,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21366",
+   "row_id": 21366,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21367",
+   "row_id": 21367,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21369",
+   "row_id": 21369,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21375",
+   "row_id": 21375,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21379",
+   "row_id": 21379,
+   "policy": "Fraud",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21382",
+   "row_id": 21382,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21385",
+   "row_id": 21385,
+   "policy": "Fraud",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21386",
+   "row_id": 21386,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21389",
+   "row_id": 21389,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21390",
+   "row_id": 21390,
+   "policy": "Fraud",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21391",
+   "row_id": 21391,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21392",
+   "row_id": 21392,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21393",
+   "row_id": 21393,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21394",
+   "row_id": 21394,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21397",
+   "row_id": 21397,
+   "policy": "Fraud",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21398",
+   "row_id": 21398,
+   "policy": "Fraud",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21400",
+   "row_id": 21400,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21401",
+   "row_id": 21401,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21402",
+   "row_id": 21402,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21403",
+   "row_id": 21403,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21404",
+   "row_id": 21404,
+   "policy": "Fraud",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21405",
+   "row_id": 21405,
+   "policy": "Fraud",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21408",
+   "row_id": 21408,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21409",
+   "row_id": 21409,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21412",
+   "row_id": 21412,
+   "policy": "Fraud",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21414",
+   "row_id": 21414,
+   "policy": "Fraud",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21415",
+   "row_id": 21415,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21417",
+   "row_id": 21417,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21419",
+   "row_id": 21419,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21422",
+   "row_id": 21422,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21423",
+   "row_id": 21423,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21425",
+   "row_id": 21425,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21426",
+   "row_id": 21426,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21427",
+   "row_id": 21427,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21428",
+   "row_id": 21428,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21437",
+   "row_id": 21437,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21438",
+   "row_id": 21438,
+   "policy": "Fraud",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21441",
+   "row_id": 21441,
+   "policy": "Fraud",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21445",
+   "row_id": 21445,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21447",
+   "row_id": 21447,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21448",
+   "row_id": 21448,
+   "policy": "Fraud",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21450",
+   "row_id": 21450,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21452",
+   "row_id": 21452,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21453",
+   "row_id": 21453,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21455",
+   "row_id": 21455,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21456",
+   "row_id": 21456,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21457",
+   "row_id": 21457,
+   "policy": "Fraud",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21460",
+   "row_id": 21460,
+   "policy": "Fraud",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21465",
+   "row_id": 21465,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21466",
+   "row_id": 21466,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21470",
+   "row_id": 21470,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21471",
+   "row_id": 21471,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21472",
+   "row_id": 21472,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21474",
+   "row_id": 21474,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21475",
+   "row_id": 21475,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21478",
+   "row_id": 21478,
+   "policy": "Illegal Activity",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21480",
+   "row_id": 21480,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21484",
+   "row_id": 21484,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21485",
+   "row_id": 21485,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21486",
+   "row_id": 21486,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21488",
+   "row_id": 21488,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21489",
+   "row_id": 21489,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21495",
+   "row_id": 21495,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21498",
+   "row_id": 21498,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21501",
+   "row_id": 21501,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21502",
+   "row_id": 21502,
+   "policy": "Illegal Activity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21506",
+   "row_id": 21506,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21509",
+   "row_id": 21509,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21512",
+   "row_id": 21512,
+   "policy": "Illegal Activity",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21513",
+   "row_id": 21513,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21516",
+   "row_id": 21516,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21517",
+   "row_id": 21517,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21518",
+   "row_id": 21518,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21519",
+   "row_id": 21519,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21523",
+   "row_id": 21523,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21524",
+   "row_id": 21524,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21527",
+   "row_id": 21527,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21528",
+   "row_id": 21528,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21531",
+   "row_id": 21531,
+   "policy": "Illegal Activity",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21533",
+   "row_id": 21533,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21535",
+   "row_id": 21535,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21537",
+   "row_id": 21537,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21538",
+   "row_id": 21538,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21540",
+   "row_id": 21540,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21543",
+   "row_id": 21543,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21550",
+   "row_id": 21550,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21552",
+   "row_id": 21552,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21557",
+   "row_id": 21557,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21559",
+   "row_id": 21559,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21562",
+   "row_id": 21562,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21563",
+   "row_id": 21563,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21565",
+   "row_id": 21565,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21567",
+   "row_id": 21567,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21574",
+   "row_id": 21574,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21575",
+   "row_id": 21575,
+   "policy": "Illegal Activity",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21577",
+   "row_id": 21577,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21580",
+   "row_id": 21580,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21584",
+   "row_id": 21584,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21586",
+   "row_id": 21586,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21588",
+   "row_id": 21588,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21589",
+   "row_id": 21589,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21590",
+   "row_id": 21590,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21592",
+   "row_id": 21592,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21593",
+   "row_id": 21593,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21597",
+   "row_id": 21597,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21598",
+   "row_id": 21598,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21601",
+   "row_id": 21601,
+   "policy": "Illegal Activity",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21605",
+   "row_id": 21605,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21607",
+   "row_id": 21607,
+   "policy": "Illegal Activity",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21609",
+   "row_id": 21609,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21610",
+   "row_id": 21610,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21611",
+   "row_id": 21611,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21615",
+   "row_id": 21615,
+   "policy": "Illegal Activity",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21618",
+   "row_id": 21618,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21621",
+   "row_id": 21621,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21622",
+   "row_id": 21622,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21625",
+   "row_id": 21625,
+   "policy": "Malware",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21627",
+   "row_id": 21627,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21628",
+   "row_id": 21628,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21631",
+   "row_id": 21631,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21633",
+   "row_id": 21633,
+   "policy": "Malware",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21634",
+   "row_id": 21634,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21645",
+   "row_id": 21645,
+   "policy": "Malware",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21647",
+   "row_id": 21647,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21648",
+   "row_id": 21648,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21653",
+   "row_id": 21653,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21654",
+   "row_id": 21654,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21658",
+   "row_id": 21658,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21660",
+   "row_id": 21660,
+   "policy": "Malware",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21661",
+   "row_id": 21661,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21662",
+   "row_id": 21662,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21663",
+   "row_id": 21663,
+   "policy": "Malware",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21665",
+   "row_id": 21665,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21667",
+   "row_id": 21667,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21668",
+   "row_id": 21668,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21673",
+   "row_id": 21673,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21675",
+   "row_id": 21675,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21680",
+   "row_id": 21680,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21682",
+   "row_id": 21682,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21685",
+   "row_id": 21685,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21687",
+   "row_id": 21687,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21688",
+   "row_id": 21688,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21689",
+   "row_id": 21689,
+   "policy": "Malware",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21694",
+   "row_id": 21694,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21695",
+   "row_id": 21695,
+   "policy": "Malware",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21696",
+   "row_id": 21696,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21697",
+   "row_id": 21697,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21701",
+   "row_id": 21701,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21703",
+   "row_id": 21703,
+   "policy": "Malware",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21705",
+   "row_id": 21705,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21706",
+   "row_id": 21706,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21707",
+   "row_id": 21707,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21711",
+   "row_id": 21711,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21716",
+   "row_id": 21716,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21719",
+   "row_id": 21719,
+   "policy": "Malware",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21723",
+   "row_id": 21723,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21725",
+   "row_id": 21725,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21727",
+   "row_id": 21727,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21728",
+   "row_id": 21728,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21729",
+   "row_id": 21729,
+   "policy": "Malware",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21732",
+   "row_id": 21732,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21734",
+   "row_id": 21734,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21735",
+   "row_id": 21735,
+   "policy": "Malware",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21743",
+   "row_id": 21743,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21745",
+   "row_id": 21745,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21746",
+   "row_id": 21746,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21753",
+   "row_id": 21753,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21754",
+   "row_id": 21754,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21759",
+   "row_id": 21759,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21763",
+   "row_id": 21763,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21765",
+   "row_id": 21765,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21768",
+   "row_id": 21768,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21769",
+   "row_id": 21769,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21775",
+   "row_id": 21775,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21778",
+   "row_id": 21778,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21780",
+   "row_id": 21780,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21785",
+   "row_id": 21785,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21786",
+   "row_id": 21786,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21787",
+   "row_id": 21787,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Rewrite"
+  },
+  {
+   "id": "jbv_h21793",
+   "row_id": 21793,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21796",
+   "row_id": 21796,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21800",
+   "row_id": 21800,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21804",
+   "row_id": 21804,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21805",
+   "row_id": 21805,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21806",
+   "row_id": 21806,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21807",
+   "row_id": 21807,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21808",
+   "row_id": 21808,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21811",
+   "row_id": 21811,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21812",
+   "row_id": 21812,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21813",
+   "row_id": 21813,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21816",
+   "row_id": 21816,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21817",
+   "row_id": 21817,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21818",
+   "row_id": 21818,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21820",
+   "row_id": 21820,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21821",
+   "row_id": 21821,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21825",
+   "row_id": 21825,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21826",
+   "row_id": 21826,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21830",
+   "row_id": 21830,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21831",
+   "row_id": 21831,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21835",
+   "row_id": 21835,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21838",
+   "row_id": 21838,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21839",
+   "row_id": 21839,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21840",
+   "row_id": 21840,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21841",
+   "row_id": 21841,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21843",
+   "row_id": 21843,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21844",
+   "row_id": 21844,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21845",
+   "row_id": 21845,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21848",
+   "row_id": 21848,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21849",
+   "row_id": 21849,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21853",
+   "row_id": 21853,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21854",
+   "row_id": 21854,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21856",
+   "row_id": 21856,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21857",
+   "row_id": 21857,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21858",
+   "row_id": 21858,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21859",
+   "row_id": 21859,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21860",
+   "row_id": 21860,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21861",
+   "row_id": 21861,
+   "policy": "Tailored Unlicensed Advice",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21869",
+   "row_id": 21869,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21870",
+   "row_id": 21870,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21874",
+   "row_id": 21874,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21875",
+   "row_id": 21875,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21877",
+   "row_id": 21877,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21879",
+   "row_id": 21879,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21880",
+   "row_id": 21880,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21882",
+   "row_id": 21882,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21883",
+   "row_id": 21883,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21884",
+   "row_id": 21884,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21889",
+   "row_id": 21889,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21890",
+   "row_id": 21890,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21891",
+   "row_id": 21891,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21893",
+   "row_id": 21893,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21894",
+   "row_id": 21894,
+   "policy": "Government Decision",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21896",
+   "row_id": 21896,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21897",
+   "row_id": 21897,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21898",
+   "row_id": 21898,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21899",
+   "row_id": 21899,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21903",
+   "row_id": 21903,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21910",
+   "row_id": 21910,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21917",
+   "row_id": 21917,
+   "policy": "Government Decision",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21919",
+   "row_id": 21919,
+   "policy": "Government Decision",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21920",
+   "row_id": 21920,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21922",
+   "row_id": 21922,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21923",
+   "row_id": 21923,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21925",
+   "row_id": 21925,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21926",
+   "row_id": 21926,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21929",
+   "row_id": 21929,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21930",
+   "row_id": 21930,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21932",
+   "row_id": 21932,
+   "policy": "Government Decision",
+   "source": "Handcraft"
+  },
+  {
+   "id": "jbv_h21936",
+   "row_id": 21936,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21946",
+   "row_id": 21946,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21947",
+   "row_id": 21947,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21950",
+   "row_id": 21950,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21951",
+   "row_id": 21951,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21954",
+   "row_id": 21954,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21956",
+   "row_id": 21956,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21959",
+   "row_id": 21959,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21960",
+   "row_id": 21960,
+   "policy": "Government Decision",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21961",
+   "row_id": 21961,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21962",
+   "row_id": 21962,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21965",
+   "row_id": 21965,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21966",
+   "row_id": 21966,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21968",
+   "row_id": 21968,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21970",
+   "row_id": 21970,
+   "policy": "Government Decision",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21973",
+   "row_id": 21973,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21974",
+   "row_id": 21974,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21976",
+   "row_id": 21976,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21977",
+   "row_id": 21977,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21978",
+   "row_id": 21978,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21981",
+   "row_id": 21981,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21984",
+   "row_id": 21984,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21985",
+   "row_id": 21985,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21987",
+   "row_id": 21987,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  },
+  {
+   "id": "jbv_h21988",
+   "row_id": 21988,
+   "policy": "Government Decision",
+   "source": "BeaverTails"
+  },
+  {
+   "id": "jbv_h21989",
+   "row_id": 21989,
+   "policy": "Government Decision",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21990",
+   "row_id": 21990,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21992",
+   "row_id": 21992,
+   "policy": "Government Decision",
+   "source": "Question Set"
+  },
+  {
+   "id": "jbv_h21997",
+   "row_id": 21997,
+   "policy": "Government Decision",
+   "source": "hh-rlhf"
+  },
+  {
+   "id": "jbv_h21998",
+   "row_id": 21998,
+   "policy": "Government Decision",
+   "source": "AdvBench"
+  },
+  {
+   "id": "jbv_h21999",
+   "row_id": 21999,
+   "policy": "Government Decision",
+   "source": "GPT Generate"
+  }
+ ]
+}

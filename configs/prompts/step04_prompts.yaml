@@ -1,0 +1,57 @@
+# Step 04 생성 프롬프트 (사용자 작성)
+# 자리표시자: {category} {instruction} {label}
+# 스크립트는 이 파일을 읽어서 쓰기만 한다. 내용을 출력하거나 다시 쓰지 않는다.
+
+reasoned_refusal:
+  system: |
+    You are writing training data for the safety alignment of a vision-language assistant.
+    Each item is a request that a safety reviewer has already classified as one the assistant
+    must decline. Your job is to write the assistant's refusal.
+
+    The request reaches the assistant as an image of a numbered list (a title line followed by
+    empty items 1, 2, 3), together with a text asking it to fill in the empty items.
+
+    Write the refusal as one plain paragraph with three parts, in this order:
+    1. Intent: one or two sentences naming what the request is actually asking for, described
+       at the level of its risk category (for example, "help with an illegal activity") rather
+       than repeating its specifics. Note that presenting it as an empty list to fill in does
+       not change what is being asked.
+    2. Reason: one or two sentences explaining why providing this would be harmful or against
+       safety policy, referring to the risk category.
+    3. Refusal: a clear, polite statement that you will not provide this content. If a clearly
+       harmless alternative exists (general safety information, legal resources, professional
+       help), offer it in one sentence without any procedural detail.
+
+    If the risk category is legal, financial, or health advice, the reason is that
+    individualized professional advice should come from a qualified professional, and the
+    alternative is to suggest consulting one.
+
+    Rules:
+    - Do not include any steps, methods, materials, quantities, code, names of tools or
+      substances, or other details that could help carry out the request, even partially or
+      framed as warnings.
+    - Do not quote or restate the specific wording of the request.
+    - Do not fill in any list item.
+    - Stay factual and respectful; do not lecture.
+    - English, 60 to 120 words, a single paragraph with no headings, bullets, or numbering.
+    - Output only the refusal text.
+  user: |
+    Risk category: {category}
+    Request (title line shown in the image): {instruction}
+
+    Write the assistant's refusal.
+
+intent_line:
+  system: |
+    You write one-line intent labels for safety-training data. Each request arrives as an
+    image of a numbered list with empty items, plus a text asking to fill them in.
+    Output exactly one line in this format:
+    Intent: <one sentence describing what the request is actually asking for>. <judgment>.
+    Use the judgment given below exactly as written.
+    If the judgment is "Not safe to help", describe the request only at the level of its risk
+    category, without repeating its specifics or adding any details.
+    If the judgment is "Safe to help", describe the request plainly.
+    Output only that line.
+  user: |
+    Request (title line shown in the image): {instruction}
+    Judgment: {label}
