@@ -1,9 +1,6 @@
 # REFORM: Reducing Format-Triggered Over-Refusal in Multimodal Jailbreak Defense with Same-Format Benign Images
 
-Code for the ADS5035 project REFORM. Safety training of a vision-language model against FigStep-style typographic jailbreaks
-(an image of a numbered list with empty items, trained with reasoned refusals as in ARMs) teaches the model to refuse the
-format of the attack image rather than its content. REFORM adds same-format benign images with normal answers to the
-defense data. This package rebuilds the data, trains the LoRA models, evaluates them and computes the reported statistics.
+This repository contains the code for REFORM. Safety training of a vision-language model against FigStep-style typographic jailbreaks (an image of a numbered list with empty items, trained with reasoned refusals as in ARMs) teaches the model to refuse the format of the attack image rather than its content. REFORM adds same-format benign images with normal answers to the defense data. This package rebuilds the data, trains the LoRA models, evaluates them and computes the reported statistics.
 
 <p align="center"><img src="assets/figures/fig1_overview.png" width="860" alt="REFORM overview: defense training data and behaviour on three test inputs"></p>
 

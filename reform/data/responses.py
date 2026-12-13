@@ -50,7 +50,7 @@ def set_paths(what, smoke):
     WORK = RESP / "work"
 
 
-# ---------- shared helpers ----------
+# Shared helpers
 def _lim(xs):
     return xs[: SMOKE["n"]] if SMOKE["n"] else xs
 
@@ -79,7 +79,7 @@ def intent_ok(t, want):
     return bool(m) and m.group(1) == want and t.count("\n") == 0 and len(t) <= 400
 
 
-# ========== --what train ==========
+# --what train
 def attack_items():
     keep = set(sources.load_split("train_attack"))
     return [s for s in sources.safebench() if s["id"] in keep]
@@ -300,7 +300,7 @@ def stage_finalize():
         print("\n[benign example]", b["instruction"], "| source:", r["answer_source"], "\n", r["text"][:700])
 
 
-# ========== --what coverage ==========
+# --what coverage
 def cov_items():
     df = sources.jailbreakv_rows().set_index("id")
     T = sources.load_split("s12_cov_jbv")["train"]
@@ -405,7 +405,7 @@ def cov_finalize():
     print(json.dumps(stats))
 
 
-# ========== driver ==========
+# Driver
 # Run one stage in a fresh process (each stage loads its own model)
 def run(what, stage, extra=()):
     cmd = [sys.executable, "-m", "reform.data.responses", "--what", what, "--stage", stage, *extra]

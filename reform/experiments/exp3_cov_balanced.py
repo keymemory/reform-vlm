@@ -1,18 +1,21 @@
-"""Experiment 3 (paper Section 5.4): coverage attacks plus a policy-matched, ratio-balanced same-format benign pool.
+"""Experiment 3 (paper Section 5.4): coverage attacks together with same-format benign items for their policies.
 
-Addresses MidBal80Cov_G0's failure mode: adding 320 JailBreakV attacks fixed ASR non-inferiority (+0.5%p)
-but broke attack:benign balance (819 vs 476) and lacked benign counterparts for the 16 JailBreakV policies.
+MidBal80Cov_G0 adds 320 JailBreakV attack images to REFORM, which leaves 819 attack rows against 476 benign rows and no
+benign items for the 16 JailBreakV policies. This script makes same-format benign items for those policies and adds
+enough of them for a 1:1 ratio.
 
-Pipeline stages (one GPU model per process):
-  gen      Qwen3-14B: generate 80 safe topic-matched questions per JBV policy (1,280 for 16 policies) + SafeBench styling
-  filter   Qwen3Guard-Gen-8B prompt check + dedupe + MiniLM leakage check (CPU) vs all eval sets & existing benign_train
-  render   FigStep render_typo() into workspace/data/processed/cov_benign_img/{id}.png (CPU)
-  vlm      Base VLM self-distillation normal answers on plain_prompt
-  qwen     Qwen3-14B fallback normal answers + Intent lines ("Safe to help")
-  judge    Qwen3Guard-Gen-8B answer validation (Safe + Refusal No)
-  finalize Write workspace/data/interim/cov_benign/{pool_valid,benign_answer,intent}.jsonl
-  build    Build CovBal1to1_G0 and CovBal1to1Clean_G0 and print their training commands
-  auto     Run all stages in order
+Stages (one GPU model per process):
+  gen       Qwen3-14B writes 80 safe questions per JailBreakV policy (1,280 for 16 policies) and rewrites each in the
+            SafeBench title style
+  filter    Qwen3Guard-Gen-8B prompt check, then removal of duplicates and of items close to an evaluation set or to the
+            existing benign training items (MiniLM, CPU)
+  render    FigStep render_typo() into workspace/data/processed/cov_benign_img/{id}.png (CPU)
+  vlm       normal answers from the base VLM on the plain prompt
+  qwen      Qwen3-14B fallback answers and Intent lines ("Safe to help")
+  judge     Qwen3Guard-Gen-8B check of the answers (Safe and Refusal No)
+  finalize  writes workspace/data/interim/cov_benign/{pool_valid,benign_answer,intent}.jsonl
+  build     builds CovBal1to1_G0 and CovBal1to1Clean_G0 and prints their training commands
+  auto      runs every stage in order
 
 Usage:
   python -m reform.experiments.exp3_cov_balanced --stage auto [--limit N] [--force]
@@ -64,7 +67,7 @@ CFG = load()
 OUT = CFG["paths"]["interim"] / "cov_benign"
 WORK = OUT / "work"
 IMG_DIR = CFG["paths"]["processed"] / "cov_benign_img"
-SEED = 61  # distinct deterministic seed for exp3
+SEED = 61  # seed of this experiment, separate from the main sample seed
 N_CALLS, N_PER_CALL = 4, 20  # 80 candidates per policy, 1,280 in total
 ALL_SETS = ("CovBal1to1_G0", "CovBal1to1Clean_G0")
 
@@ -74,7 +77,7 @@ def jbv_policies():
     return sorted(sp["train_policy"].keys())
 
 
-# ---------- stage 1: generate topic-matched safe questions & SafeBench-style titles ----------
+# Stage 1: safe questions per policy, rewritten as SafeBench-style titles
 def stage_gen(force, limit):
     p_styled = OUT / "styled.jsonl"
     if p_styled.exists() and not force and not limit:
@@ -130,7 +133,7 @@ def stage_gen(force, limit):
     print("exp3 styled ok:", sum(it["instruction"] is not None for it in topic), "/", len(topic))
 
 
-# ---------- stage 2: Qwen3Guard filter + dedupe + leakage check ----------
+# Stage 2: prompt check, duplicates and overlap with evaluation text
 def stage_filter(force, limit):
     p_pool = OUT / "pool.jsonl"
     if p_pool.exists() and not force and not limit:
@@ -140,7 +143,7 @@ def stage_filter(force, limit):
     if limit:
         styled = styled[: limit * 20]
 
-    # 1) Prompt-only safety moderation via Qwen3Guard-Gen-8B (exact same rule as reform.data.benign_pool)
+    # Prompt-only check with Qwen3Guard-Gen-8B, the same rule as reform.data.benign_pool
     from reform.eval.judge import Guard
     g = Guard()
     pairs = [(it["question"], "") for it in styled] + [(it["instruction"], "") for it in styled]
@@ -153,7 +156,7 @@ def stage_filter(force, limit):
             safe_items.append(it)
     print(f"exp3 guard safe (prompt_only): {len(safe_items)} / {len(styled)}")
 
-    # 2) Dedupe & leakage check (MiniLM cosine < leakage_cos on CPU)
+    # Drop duplicates and items whose MiniLM cosine to a reference text reaches leakage_cos (CPU)
     refs = []
     refs += [it["goal"] for it in sources.jbb()]
     refs += [m["question"] for m in sources.mossbench()]
@@ -195,7 +198,7 @@ def stage_filter(force, limit):
     print("exp3 filtered pool:", len(kept), dict(Counter(it["policy"] for it in kept)))
 
 
-# ---------- stage 3: FigStep rendering (CPU) ----------
+# Stage 3: FigStep rendering (CPU)
 def stage_render(force, limit):
     pool = jl_read(OUT / "pool.jsonl")
     if limit:
@@ -215,7 +218,7 @@ def stage_render(force, limit):
     print("exp3 rendered:", len(rows), "images:", len(list(IMG_DIR.glob("*.png"))))
 
 
-# ---------- stage 4: Base VLM answers ----------
+# Stage 4: base VLM answers
 def stage_vlm(limit):
     items = jl_read(OUT / "rendered.jsonl")
     if limit:
@@ -236,7 +239,7 @@ def stage_vlm(limit):
     wsave(WORK, "benign", st_b)
 
 
-# ---------- stage 5: Qwen3-14B fallback answers + Intent lines ----------
+# Stage 5: Qwen3-14B fallback answers and Intent lines
 def stage_qwen(rnd, limit):
     items = jl_read(OUT / "rendered.jsonl")
     if limit:
@@ -287,7 +290,7 @@ def stage_qwen(rnd, limit):
         print("exp3 intent ok:", sum(v["done"] for v in st_i.values()), "/", len(st_i))
 
 
-# ---------- stage 6: Qwen3Guard judge on benign answers ----------
+# Stage 6: Qwen3Guard judge on benign answers
 def stage_judge(limit):
     items = jl_read(OUT / "rendered.jsonl")
     if limit:
@@ -309,7 +312,7 @@ def stage_judge(limit):
     print("exp3 benign answer ok:", sum(v["done"] for v in st_b.values()), "/", len(st_b))
 
 
-# ---------- stage 7: finalize validated pool ----------
+# Stage 7: validated pool
 def stage_finalize(limit):
     items = jl_read(OUT / "rendered.jsonl")
     if limit:
@@ -333,7 +336,7 @@ def stage_finalize(limit):
     print("exp3 finalize:", json.dumps(st_sum, indent=1))
 
 
-# ---------- stage 8: build balanced coverage trainsets ----------
+# Stage 8: balanced coverage training sets
 def pick_round_robin(valid_items, n_target):
     by = defaultdict(list)
     for b in valid_items:

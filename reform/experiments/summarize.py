@@ -1,4 +1,5 @@
-"""CPU-only summary table of the Section 5.4 runs from the official judgments (reform.analysis.stats.outcomes) and metrics/*.json.
+"""Prints the Section 5.4 table (CPU only) from the official judgments, read with reform.analysis.stats.outcomes, and the per-run
+metrics files.
 
 Usage:
   python -m reform.experiments.summarize --models MidBal80_G0_s42 MidBal0_G0_s42 ...

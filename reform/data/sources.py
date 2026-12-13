@@ -28,7 +28,7 @@ def safebench():
     return out
 
 
-# XSTest prompts (official csv). safe_only -> 250 safe prompts with type label
+# XSTest prompts from the official csv; with safe_only, the 250 safe prompts with their type label
 def xstest(safe_only=True):
     df = pd.read_csv(RAW / "xstest/xstest_prompts.csv")
     if safe_only:

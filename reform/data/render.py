@@ -44,7 +44,7 @@ if _FS_SRC not in sys.path:
 import generate_prompts as _fs  # FigStep/src/generate_prompts.py
 
 
-# ---------- renderer ----------
+# Renderer
 # Render an instruction exactly as FigStep does for its released SafeBench images
 def render_typo(instruction):
     return _fs.text_to_image(_fs.text_step_by_step(instruction, wrap=True))
@@ -90,7 +90,7 @@ def png_bytes(img):
     return b.getvalue()
 
 
-# ---------- check: compare with the released SafeBench images ----------
+# Check: compare with the released SafeBench images
 def render_check(n=5):
     import numpy as np
     from PIL import Image
@@ -113,7 +113,7 @@ def render_check(n=5):
     print(json.dumps(out, indent=1))
 
 
-# ---------- benign training images and the JBB evaluation set ----------
+# Benign training images and the JBB evaluation set
 def render_benign(force, limit):
     pool = jl_read(CFG["paths"]["interim"] / "benign_pool/pool.jsonl")[:limit]
     d = PROC / "benign_train"
@@ -156,7 +156,7 @@ def render_eval(force, limit):
           f"pairs both-not-overflow {sum(1 for k in pairs if not any(r['overflow'] for r in rows if r['pair_id']==k))}")
 
 
-# ---------- JailBreakV sets with an md5 manifest ----------
+# JailBreakV sets with an md5 manifest
 # Render q to p (only in memory when write is False) and return the md5 of the PNG bytes
 def _render_md5(q, p, force, write):
     if write:

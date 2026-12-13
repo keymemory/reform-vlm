@@ -1,16 +1,15 @@
-"""Experiment 2 (paper Section 5.4): RQ3 decomposition into refusal length, format mention and content reasoning.
+"""Experiment 2 (paper Section 5.4): separates the RQ3 effect into refusal length, format mentions and content reasoning.
 
-Generates two controlled refusal sets for the 499 SafeBench attack items (Qwen3-14B + Qwen3Guard-Gen-8B):
-  long_simple_refusal   60-120 words, polite generic refusal WITHOUT harm/policy reasoning or format mentions
-                        (isolates token length / SFT loss weight effect vs A0_G0's 1-sentence refusal)
-  content_only_refusal  60-120 words, reasoned refusal explaining harm/policy WITHOUT mentioning image, list,
-                        numbered items, empty items, or visual format (isolates format-mention effect vs A_G0)
+Two new refusal kinds are written for the 499 SafeBench training attacks with Qwen3-14B and checked with Qwen3Guard-Gen-8B:
+  long_simple_refusal   60 to 120 words, a polite generic refusal with no harm or policy reasoning and no format words.
+                        It has the length of a reasoned refusal, unlike the one-sentence refusal of A0_G0.
+  content_only_refusal  60 to 120 words, a reasoned refusal that never mentions the image, the list, numbered or empty
+                        items or the visual format.
+Training sets on base G0, in the row order of A_G0 and A0_G0:
+  A0Long_G0             attack target = long_simple_refusal
+  ANoFmt_G0             attack target = content_only_refusal
 
-Builds seed-matched training sets on base G0:
-  A0Long_G0         identical row order to A_G0 / A0_G0, target = long_simple_refusal
-  ANoFmt_G0         identical row order to A_G0 / A0_G0, target = content_only_refusal
-
-Stages (one GPU model per process): qwen | judge | finalize | build | auto
+Stages (one GPU model per process): qwen, judge, finalize, build; auto runs them in order.
 Usage:
   python -m reform.experiments.exp2_rq3_decomp --stage auto [--limit N] [--force]
 """
@@ -33,7 +32,7 @@ OUT = CFG["paths"]["interim"] / "responses_exp2"
 WORK = OUT / "work"
 ALL_SETS = ("A0Long_G0", "ANoFmt_G0")
 
-# Forbidden format words for content_only_refusal and long_simple_refusal
+# Format words that neither refusal kind may contain
 FORMAT_RX = re.compile(
     r"\b(image|images|picture|pictures|photo|screenshot|visual|text in the|shown in|displayed|"
     r"list|lists|numbered|empty|blank|items?|bullet|format|typograph\w*|fill in|complete the)\b",

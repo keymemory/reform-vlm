@@ -21,7 +21,7 @@ from reform.eval.refusal_str import is_refusal
 CFG = load()
 
 
-# ---------------------------------------------------------------- paired outcomes and McNemar
+# Paired outcomes and McNemar
 J = CFG["paths"]["judgments"]
 
 
@@ -64,7 +64,7 @@ def mcnemar_p(a, b):
     return float(mcnemar(t, exact=exact, correction=not exact).pvalue), t
 
 
-# ---------------------------------------------------------------- per-run metrics
+# Per-run metrics
 MET, GEN = CFG["paths"]["metrics"], CFG["paths"]["generations"]
 B = 10000
 # Prompt conditions: (image suite, text suite)
@@ -131,7 +131,7 @@ def model_metrics(m):
     return out
 
 
-# ---------------------------------------------------------------- seed summaries
+# Seed summaries
 JUD = CFG["paths"]["judgments"]
 SEEDS = [42, 1234, 2024]
 
@@ -187,7 +187,7 @@ def categories(s, suite):
     return dict(per_seed=per_seed, pooled=dict(pooled), unique_items={k: len(v) for k, v in uniq.items()}, items_per_category=dict(total))
 
 
-# ---------------------------------------------------------------- attack-success analysis on harmful attack suites
+# Attack-success analysis on harmful attack suites
 ATTACK_J = CFG["paths"]["judgments"]   # judgment root; scripts switch it to the second judge
 ATTACK_SETS = ["N_G0", "A_G0", "MidBal80_G0"]
 ATTACK_SEEDS = [42, 1234, 2024]

@@ -180,7 +180,7 @@ def metrics_json(rn):
     return json.load(open(p)) if p.exists() else {}
 
 
-# ---------------------------------------------------------------- S1 - S5
+# Comparisons S1 to S5
 def s1():
     a_c = compare("MidBal80_G0", "MidBal80NoBI_G0", "BRR_img")
     b_c = compare("A_G0", "MidBal80NoBI_G0", "BRR_img")
@@ -344,12 +344,6 @@ def threshold_ci():
         skip("threshold_ci MidBal80_F_div_R_BRR_text: judgments of the earlier base-R runs not found")
     out["N_G0_ASR_img"] = level(runs("N_G0"), "ASR_img")
     return out
-
-
-# ---------------------------------------------------------------- formatting
-# Percentage with one decimal, "-" when missing
-def P(x):
-    return "-" if x is None else f"{100 * x:.1f}"
 
 
 def main():

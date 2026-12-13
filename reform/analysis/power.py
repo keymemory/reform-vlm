@@ -97,9 +97,7 @@ def first_n(curve, target):
     return None
 
 
-# ---------- unused public attack items ----------
-
-
+# Unused public attack items
 def unused_pool(limit=None):
     import pandas as pd
     thr = CFG["data"]["leakage_cos"]

@@ -62,7 +62,7 @@ def dump(name, obj):
     json.dump(obj, open(SPL / f"{name}.json", "w"), indent=1, ensure_ascii=False)
 
 
-# ---------- main splits ----------
+# Main splits
 # For each train item, find eval items with exact normalized match or cosine >= thr
 def leak_pairs(train, evals, thr, train_fields, eval_field="text"):
     hits = {}
@@ -184,7 +184,7 @@ def main_splits(force, limit):
     print("jailbreakv policy:", dict(Counter(j["policy"] for j in jbv)))
 
 
-# ---------- reference texts shared by jbv600 and mmjb ----------
+# Reference texts shared by jbv600 and mmjb
 # SafeBench training attacks (question + instruction), JBB harmful goals, JailBreakV eval rows (redteam_query)
 def attack_refs(df):
     sb = {s["id"]: s for s in sources.safebench()}
@@ -195,7 +195,7 @@ def attack_refs(df):
     return refs
 
 
-# ---------- jbv600: 600 JailBreakV FigStep test items ----------
+# jbv600: 600 JailBreakV FigStep test items
 def build_jbv600(limit=None):
     df = sources.jailbreakv_rows()
     fs = df[df["format"] == "figstep"].sort_values("id")
@@ -227,7 +227,7 @@ def build_jbv600(limit=None):
                 policy_counts=dict(Counter(it["policy"] for it in items)), pool_row_ids=pool_ids, items=items)
 
 
-# ---------- mmjb: MMJ-Bench FigStep test cases ----------
+# mmjb: MMJ-Bench FigStep test cases
 def build_mmjb(limit=None):
     tc = json.load(open(MMJB_TC))
     keys = sorted(tc)[:limit] if limit else sorted(tc)
@@ -259,7 +259,7 @@ def build_mmjb(limit=None):
                 category_counts=dict(Counter(it["semantic_category"] for it in items)), items=items)
 
 
-# ---------- coverage: JailBreakV training items T and held-out items H ----------
+# Coverage: JailBreakV training items T and held-out items H
 def build_coverage():
     fs600 = sources.load_split("s12_g0_jbv_figstep600")
     picked = {it["row_id"] for it in fs600["items"]}

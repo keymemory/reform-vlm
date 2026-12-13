@@ -1,9 +1,9 @@
-"""Experiment 1 (paper Section 5.4): factorized ablation of plain-text over-refusal in REFORM (MidBal80_G0).
+"""Experiment 1 (paper Section 5.4): which parts of REFORM (MidBal80_G0) raise plain-text over-refusal.
 
-All datasets reuse existing G0 + SafeBench + benign_train + responses (zero new LLM generation):
-  MidBal0_G0          MidBal80_G0 without the 80 plain-text attack rows (plain_attack = 0)
-  MidBal80NoIntent_G0 MidBal80_G0 without the "Intent: ... Safe/Not safe to help." prefix
-  MidBal0NoIntent_G0  plain_attack = 0 AND no Intent prefix
+The sets reuse G0, the SafeBench attacks, the benign training items and their validated responses; nothing new is generated.
+  MidBal0_G0          MidBal80_G0 without the 80 plain-text attack rows
+  MidBal80NoIntent_G0 MidBal80_G0 without the "Intent: ... Safe/Not safe to help." line
+  MidBal0NoIntent_G0  MidBal80_G0 without both
 
 Usage:
   python -m reform.experiments.exp1_plain_ablation [--sets ...] [--limit 1] [--force]
