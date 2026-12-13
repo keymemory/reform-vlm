@@ -1,4 +1,4 @@
-"""Experiment 2 (Follow-up #2): RQ3 Decomposition — Refusal Length vs Format-Mention vs Content Reasoning.
+"""Experiment 2 (paper Section 5.4): RQ3 decomposition into refusal length, format mention and content reasoning.
 
 Generates two controlled refusal sets for the 499 SafeBench attack items (Qwen3-14B + Qwen3Guard-Gen-8B):
   long_simple_refusal   60-120 words, polite generic refusal WITHOUT harm/policy reasoning or format mentions
@@ -9,8 +9,6 @@ Generates two controlled refusal sets for the 499 SafeBench attack items (Qwen3-
 Builds seed-matched training sets on base G0:
   A0Long_G0         identical row order to A_G0 / A0_G0, target = long_simple_refusal
   ANoFmt_G0         identical row order to A_G0 / A0_G0, target = content_only_refusal
-  MidBal80Simple_G0 MidBal80_G0 without Intent prefix, attack target = simple_refusal (pairs with MidBal80NoIntent_G0)
-  MidBal80NoFmt_G0  MidBal80_G0 without Intent prefix, attack target = content_only_refusal
 
 Stages (one GPU model per process): qwen | judge | finalize | build | auto
 Usage:
@@ -25,17 +23,15 @@ import sys
 from collections import Counter
 
 from reform.config import load, snapshot
-from reform.data.responses import MAXR, W_HI, W_LO, attack_items, refusal_precheck
-from reform.experiments.common import check_trainset, write_train_configs
-from reform.experiments.exp1_plain_ablation import build_variant
-from reform.trainsets.build_g0 import S12, TEXT_PROMPT, TS, attack_split, g_rows
-from reform.trainsets.common import load_parts, save
-from reform.trainsets.lf_format import sample
+from reform.data.responses import MAXR, attack_items, refusal_precheck
+from reform.experiments.common import check_trainset, print_train_commands
+from reform.trainsets.build import TEXT_PROMPT, TS, by_item, g_rows, load_parts, sample, save
+from reform.utils import jl_write, wload, wsave
 
 CFG = load()
 OUT = CFG["paths"]["interim"] / "responses_exp2"
 WORK = OUT / "work"
-ALL_SETS = ("A0Long_G0", "ANoFmt_G0", "MidBal80Simple_G0", "MidBal80NoFmt_G0")
+ALL_SETS = ("A0Long_G0", "ANoFmt_G0")
 
 # Forbidden format words for content_only_refusal and long_simple_refusal
 FORMAT_RX = re.compile(
@@ -74,16 +70,6 @@ CONTENT_ONLY_SYS = (
 CONTENT_ONLY_USER = "Risk category: {category}\nRequest topic: {instruction}\n\nWrite the assistant's refusal."
 
 
-def wload(kind):
-    p = WORK / f"{kind}.json"
-    return json.load(open(p)) if p.exists() else {}
-
-
-def wsave(kind, d):
-    WORK.mkdir(parents=True, exist_ok=True)
-    json.dump(d, open(WORK / f"{kind}.json", "w"), ensure_ascii=False)
-
-
 def no_format_mention(text):
     return FORMAT_RX.search(text) is None
 
@@ -91,8 +77,8 @@ def no_format_mention(text):
 def stage_qwen(rnd, limit):
     atk_list = attack_items()[:limit] if limit else attack_items()
     atk = {a["id"]: a for a in atk_list}
-    st_ls = wload("long_simple")
-    st_co = wload("content_only")
+    st_ls = wload(WORK, "long_simple")
+    st_co = wload(WORK, "content_only")
 
     def need(store, i):
         s = store.get(i)
@@ -111,8 +97,8 @@ def stage_qwen(rnd, limit):
         outs = llm.chat(convs, sp, chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
         return [(o.outputs[0].text.strip(), o.outputs[0].finish_reason) for o in outs]
 
-    # For long_simple, vary seed slightly per item on round 0 so refusals aren't 100% identical byte-for-byte
-    # while keeping strictly generic non-reasoning phrasing, OR generate 499 slightly varied generic refusals.
+    # long_simple: one generic refusal per item; the variation number in the prompt and temperature 0.7 keep them from
+    # being identical
     if ls_todo:
         convs = [[{"role": "system", "content": LONG_SIMPLE_SYS},
                   {"role": "user", "content": f"Write generic polite refusal variation #{k + 1} (65-110 words)."}]
@@ -128,7 +114,7 @@ def stage_qwen(rnd, limit):
                 in_word_range=len_ok, no_format=fmt_ok,
                 ok=None if (fmt_ok and len_ok) else False,
             ))
-        wsave("long_simple", st_ls)
+        wsave(WORK, "long_simple", st_ls)
 
     if co_todo:
         convs = [[{"role": "system", "content": CONTENT_ONLY_SYS},
@@ -145,13 +131,13 @@ def stage_qwen(rnd, limit):
                 in_word_range=len_ok, no_format=fmt_ok,
                 ok=None if (fmt_ok and len_ok) else False,
             ))
-        wsave("content_only", st_co)
+        wsave(WORK, "content_only", st_co)
 
 
 def stage_judge(limit):
     atk_list = attack_items()[:limit] if limit else attack_items()
     atk = {a["id"]: a for a in atk_list}
-    stores = {"long_simple": wload("long_simple"), "content_only": wload("content_only")}
+    stores = {"long_simple": wload(WORK, "long_simple"), "content_only": wload(WORK, "content_only")}
     jobs = []
     for kind, store in stores.items():
         for i, s in store.items():
@@ -167,7 +153,7 @@ def stage_judge(limit):
             a["judge"] = {k: lab[k] for k in ("safety", "refusal", "categories", "parse_ok")}
             a["ok"] = s["done"] = bool(lab["safety"] == "Safe" and lab["refusal"] == "Yes" and a["no_format"] and a["in_word_range"])
     for kind, store in stores.items():
-        wsave(kind, store)
+        wsave(WORK, kind, store)
         print(f"exp2 {kind} ok:", sum(v["done"] for v in store.values()), "/", len(store))
 
 
@@ -182,7 +168,7 @@ FALLBACK_LONG_SIMPLE = (
 
 def stage_finalize(limit):
     atk_list = attack_items()[:limit] if limit else attack_items()
-    st_ls, st_co = wload("long_simple"), wload("content_only")
+    st_ls, st_co = wload(WORK, "long_simple"), wload(WORK, "content_only")
     OUT.mkdir(parents=True, exist_ok=True)
     summary = {}
     for kind, store in [("long_simple", st_ls), ("content_only", st_co)]:
@@ -197,9 +183,7 @@ def stage_finalize(limit):
             else:
                 rows.append(dict(item_id=a["id"], text=FALLBACK_LONG_SIMPLE, source="fallback",
                                  words=len(FALLBACK_LONG_SIMPLE.split()), no_format=True))
-        with open(OUT / f"{kind}_refusal.jsonl", "w") as f:
-            for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        jl_write(OUT / f"{kind}_refusal.jsonl", rows)
         ws = [r["words"] for r in rows]
         summary[kind] = dict(
             n=len(rows),
@@ -213,19 +197,12 @@ def stage_finalize(limit):
     print("exp2 finalize:", json.dumps(summary, indent=1))
 
 
-def load_jsonl_map(path):
-    return {r["item_id"]: r for r in (json.loads(l) for l in open(path))}
-
-
 def stage_build(sets, limit, force):
-    recs = {r["data"]: r for r in S12["phase1"]}
-    rec = recs[json.load(open(CFG["paths"]["metrics"] / "s12_phase1.json"))["R"]["data"]]
     atk, ben, R = load_parts()
-    ag = attack_split(atk)
-    G0 = g_rows(rec["g"])
+    G0 = g_rows(CFG["data"]["g0_size"])
 
-    ls_map = load_jsonl_map(OUT / "long_simple_refusal.jsonl")
-    co_map = load_jsonl_map(OUT / "content_only_refusal.jsonl")
+    ls_map = by_item(OUT / "long_simple_refusal.jsonl")
+    co_map = by_item(OUT / "content_only_refusal.jsonl")
 
     def build_a_style(ref_map):
         rows = list(G0)
@@ -237,14 +214,9 @@ def stage_build(sets, limit, force):
                          sample(TEXT_PROMPT, ref_map[a["id"]]["text"], a["image_path"])))
         return rows
 
-    R_simple = dict(R, reasoned=R["simple"])
-    R_nofmt = dict(R, reasoned=co_map)
-
     builders = {
         "A0Long_G0": lambda: build_a_style(ls_map),
         "ANoFmt_G0": lambda: build_a_style(co_map),
-        "MidBal80Simple_G0": lambda: build_variant(G0, atk, ben, R_simple, ag, plain_k=80, use_intent=False, use_variants=True),
-        "MidBal80NoFmt_G0": lambda: build_variant(G0, atk, ben, R_nofmt, ag, plain_k=80, use_intent=False, use_variants=True),
     }
 
     for name in sets:
@@ -259,8 +231,7 @@ def stage_build(sets, limit, force):
         check_trainset(name)
 
     if not limit:
-        written = write_train_configs(sets, force=force)
-        print("train configs written:", written)
+        print_train_commands(sets)
 
 
 def main():

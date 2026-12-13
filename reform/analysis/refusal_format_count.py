@@ -1,14 +1,13 @@
-"""D66 auxiliary (GPU-free, defined before results): how often do training refusals for attack images mention the format?
-Word groups (case-insensitive, word boundaries) fixed in D66: list = list|numbered|item|items, image = image|picture|visual|typograph*.
-Counts only; no refusal text is printed (refusals partly restate the original requests, data hygiene).
+"""How often the training refusals for attack images mention the input format.
+
+Word groups (case-insensitive, whole words): list = list|numbered|item|items, image = image|picture|visual|typograph*.
+Reads the training sets A_G0, A0_G0 and MidBal80_G0 and reports counts only (refusal text is never printed).
+Writes workspace/results/metrics/s12_refusal_format_count.json.
 Usage: python -m reform.analysis.refusal_format_count [--limit N] [--force]
-Writes workspace/results/metrics/s12_refusal_format_count.json
 """
 import argparse
 import json
 import re
-import sys
-from pathlib import Path
 
 from reform.config import load
 
@@ -34,7 +33,7 @@ def count(name, lim):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--limit", type=int, default=None, help="smoke: first N refusals per set, print only, no files")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     if a.limit is None and OUT.exists() and not a.force:

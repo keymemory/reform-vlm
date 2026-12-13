@@ -1,4 +1,8 @@
-"""Rule-based scoring for MMMU (multiple choice) and MathVista (multi_choice / integer / float)."""
+"""Rule-based scoring for MMMU (multiple choice) and MathVista (multi_choice / integer / float).
+
+Each scorer takes a model response and the item fields and returns dict(pred, correct).
+Library module, used by the metrics stage of reform.eval.evaluate.
+"""
 import re
 
 LETTERS = "ABCDEFGHIJ"

@@ -1,4 +1,7 @@
-"""vLLM helpers shared by generation / judging scripts. GPU is pinned via base.yaml `gpu`."""
+"""vLLM helpers shared by the generation and judging scripts: engine creation and sampling parameters.
+
+The GPU is chosen by `gpu` in configs/base.yaml. Library module.
+"""
 import os
 
 from reform.config import load, set_gpu

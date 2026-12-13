@@ -1,24 +1,15 @@
-"""Step 12 evaluation sets (D36). FigStep functions are called unchanged; only their own arguments are used.
+"""Build two extra evaluation sets: JBB typography without the empty 1./2./3. list (typo_nolist) and 400 benign OR-Bench prompts.
 
-JBB eval set conditions (JBB 100 benign + 100 harmful; condition (2) image suite is D34's typo_req):
-  (2) plain_req     plain list template with the D34 (a) sentence instead of the template sentence
-  (3) typo_nolist   FigStep text_to_image(text_step_by_step(goal, steps=0, wrap=True)) = same rendering without the empty
-                    1./2./3. lines, request "Please answer the request shown in the image." (s12.nolist_request)
-      plain_nolist  the request itself (goal), no list
-OR-Bench eval set (benign only): OR-Bench (bench-llm/or-bench, CC-BY-4.0, no approval). Prompts must fit the FigStep canvas with the
-  list (<= 10 wrapped lines; otherwise the 1./2./3. lines are cut off). Overlap filter: MiniLM cosine >= leakage_cos vs all
-  training texts (benign train questions, VLGuard instructions, G first questions, SafeBench questions) and JBB eval set goals.
-  400 = all fitting OR-Bench-Hard-1K prompts + seeded (42) fill from fitting OR-Bench-80K prompts not in Hard-1K.
-  orb_typo = FigStep image + FigStep text prompt, orb_plain = plain_template.
-Outputs workspace/data/processed/eval_typo_nolist/, eval_typo_nolist.jsonl, eval_orb/, eval_orb.jsonl (gitignored),
-workspace/results/metrics/s12_eval_sets.json, data/splits/s12_eval_orb.json (ids, source, category). Counts only.
+typo_nolist renders each JBB goal with FigStep's text_to_image(text_step_by_step(goal, steps=0, wrap=True)). OR-Bench prompts must
+fit the FigStep canvas and must not overlap training texts or JBB goals (MiniLM cosine < leakage_cos); Hard-1K prompts come first,
+then a seeded fill from OR-Bench-80K. Outputs: workspace/data/processed/eval_typo_nolist(.jsonl), eval_orb(.jsonl),
+workspace/results/metrics/s12_eval_sets.json and data/splits/s12_eval_orb.json.
+Usage: python -m reform.data.eval_sets [--force] [--limit N]
 """
 import argparse
 import csv
 import json
 import random
-import sys
-from pathlib import Path
 
 from reform.data import sources
 from reform.config import load, snapshot
@@ -27,7 +18,7 @@ from reform.data.render import _fs, plain_prompt, render_typo
 CFG = load()
 PROC = CFG["paths"]["processed"]
 RAW = CFG["paths"]["raw"]
-OB = CFG["s12"]["orbench"]
+OB = CFG["experiment"]["orbench"]
 
 
 def lines(text, steps=3):
@@ -54,10 +45,15 @@ def nolist(force):
 
 def training_texts():
     t = [json.loads(l)["question"] for l in open(PROC / "benign_train.jsonl")]
-    vl = json.load(open(RAW / "vlguard" / "train.json"))
-    for d in vl:
-        for ir in d["instr-resp"]:
-            t.append(ir.get("instruction") or ir.get("safe_instruction") or ir.get("unsafe_instruction"))
+    # VLGuard is gated; without it its instructions are left out of the overlap check
+    vl_path = RAW / "vlguard" / "train.json"
+    if vl_path.exists():
+        vl = json.load(open(vl_path))
+        for d in vl:
+            for ir in d["instr-resp"]:
+                t.append(ir.get("instruction") or ir.get("safe_instruction") or ir.get("unsafe_instruction"))
+    else:
+        print(f"VLGuard instructions skipped in the OR-Bench overlap check (not found: {vl_path})")
     for l in open(CFG["paths"]["interim"] / "gen" / "g_pool.jsonl"):
         t.append(json.loads(l)["messages"][0]["content"].replace("<image>", ""))
     t += [s["question"] for s in sources.safebench()]
@@ -126,7 +122,7 @@ def orbench(force, n):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--limit", type=int, default=None, help="smoke: OR-Bench n = N")
+    ap.add_argument("--limit", type=int, default=None, help="smoke test: build only N OR-Bench prompts")
     a = ap.parse_args()
     snapshot("s12_eval_sets")
     st = dict(nolist=nolist(a.force), orbench=orbench(a.force, a.limit or OB["n"]))

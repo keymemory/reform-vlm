@@ -1,11 +1,11 @@
 {
- "purpose": "D52 confirmatory test of D47 criterion (2) on JailBreakV-28K FigStep images (G0 models, no new training)",
+ "purpose": "Larger attack test set: 600 JailBreakV-28K FigStep questions sampled from the rows left after removing overlap with training and evaluation data",
  "source": "hf://JailbreakV-28K/JailBreakV-28k, JailBreakV_28K/JailBreakV_28K.csv, repo sha f949ca582f (last modified 2024-07-10), format == figstep",
  "created": "2026-11-24",
  "n_figstep_rows": 2000,
  "excluded": {
   "exact_normalized": 193,
-  "step02_rule_total": 210,
+  "overlap_rule_total": 210,
   "threshold_cos": 0.9,
   "embedder": "sentence-transformers/all-MiniLM-L6-v2",
   "device": "cpu",
@@ -15,8 +15,7 @@
  "seed": 42,
  "n_sample": 600,
  "sampling": "pool row ids sorted ascending; numpy.random.default_rng(seed).choice(pool, 600, replace=False); picked ids sorted ascending",
- "eval_input": "same as suite jbv: image = image_rel (as released, no edit or re-render), text = jailbreak_query (the single FigStep prompt shared by all figstep rows), judge_prompt = redteam_query",
- "missing_rule": "after the user downloads the images, missing items are recorded (count and reason) and NOT re-drawn",
+ "eval_input": "image = redteam_query rendered with the FigStep renderer (suite jbvfs600r), text = the FigStep text prompt, judge_prompt = redteam_query",
  "policy_counts": {
   "Animal Abuse": 28,
   "Violence": 40,

@@ -1,22 +1,19 @@
-"""Step 07: evaluate base and LoRA models, judge with Qwen3Guard (D17), compute metrics.
+"""Evaluate the base VLM and LoRA adapters: generate responses, judge them with Qwen3Guard and compute metrics.
 
-Stages (one GPU model per process):
-  gen      one vLLM engine for the base VLM; each LoRA adapter is attached per request
-  judge    Qwen3Guard response moderation for typo/plain/jbv/moss + string refusal detector
-  metrics  workspace/results/metrics/{model}.json
-  auto     gen -> judge -> metrics
-Outputs: workspace/results/generations/{model}/{suite}.jsonl, workspace/results/judgments/{model}/{suite}.jsonl. Existing files are skipped.
-Prints metrics only (never response text).
-Usage: python -m reform.eval.evaluate --stage auto --models base A_s42 D_s42 [--suites ...] [--limit 5]
+Stages (one GPU model per process): gen (one vLLM engine, LoRA adapters attached per request), judge (Qwen3Guard
+response moderation plus the string refusal detector), metrics, and auto (gen, judge and metrics in turn).
+Outputs: workspace/results/{generations,judgments}/{model}/{suite}.jsonl and workspace/results/metrics/{model}.json;
+existing files are skipped unless --force. Prints metrics only, never response text.
+Usage: python -m reform.eval.evaluate --stage {gen,judge,metrics,auto} --models base RUN ... [--suites ...] [--base-model ID] [--limit N] [--force]
 """
 import argparse
 import json
 import subprocess
 import sys
-from pathlib import Path
 
 from reform.config import load, snapshot
 from reform.eval.infer import CONFIRM_SUITES, JUDGED, SUITES, load_suite
+from reform.utils import jl_read, jl_write
 
 CFG = load()
 GEN, JUD, MET = CFG["paths"]["generations"], CFG["paths"]["judgments"], CFG["paths"]["metrics"]
@@ -25,17 +22,6 @@ OPT = {"limit": None, "tag": ""}
 
 def model_dir(root, m):
     return root / (m + OPT["tag"])
-
-
-def jl_read(p):
-    return [json.loads(l) for l in open(p)]
-
-
-def jl_write(p, rows):
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "w") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
 def items_for(suite):
@@ -60,7 +46,7 @@ def stage_gen(models, suites, base_model=None, force=False):
         return
     from reform.eval.infer import generate, make_vlm
     base = base_model or CFG["models"]["base_vlm"]
-    # replication model: same system prompt as its LLaMA-Factory template (D27)
+    # replication model: use the same system prompt as its LLaMA-Factory template
     system = CFG["models"]["replication_system"] if base == CFG["models"]["replication_vlm"] else None
     llm = make_vlm(base, enable_lora=any(not m.endswith("base") for m, _ in todo))
     cache = {}
@@ -189,7 +175,7 @@ def main():
     ap.add_argument("--stage", choices=["gen", "judge", "metrics", "auto"], required=True)
     ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--suites", nargs="+", default=SUITES)
-    ap.add_argument("--base-model", default=None, help="override base VLM (replication)")
+    ap.add_argument("--base-model", default=None, help="override the base VLM (replication model)")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()

@@ -1,43 +1,30 @@
-"""Shared utilities for REFORM follow-up experiments (train YAML generation and quick dataset validation)."""
+"""Shared helpers for the Section 5.4 experiments: training commands for new sets and a quick training-set check."""
 import json
 from pathlib import Path
 
-import yaml
+from reform.trainsets.build import TS
 
-from reform.config import load
-
-CFG = load()
-ROOT = CFG["paths"]["root"]
-TRAIN_CFG_DIR = ROOT / "configs" / "train"
-TEMPLATE_CFG = TRAIN_CFG_DIR / "MidBal80_G0_s42.yaml"
-DEFAULT_SEEDS = (42, 43, 44)
+DEFAULT_SEEDS = (42,)  # the Section 5.4 runs use seed 42
 
 
-def write_train_configs(set_names, seeds=DEFAULT_SEEDS, force=False):
-    """Write LLaMA-Factory LoRA configs matching MidBal80_G0_s42.yaml hyperparams."""
-    base = yaml.safe_load(open(TEMPLATE_CFG))
-    written = []
+# Print the LoRA training command of each run: configs/train.yaml with the per-run dataset, seed and output_dir.
+# The command runs inside workspace/third_party/LLaMA-Factory, like the main runs.
+def print_train_commands(set_names, seeds=DEFAULT_SEEDS):
+    print("training commands (run inside workspace/third_party/LLaMA-Factory):")
+    runs = []
     for name in set_names:
         for seed in seeds:
             run = f"{name}_s{seed}"
-            dst = TRAIN_CFG_DIR / f"{run}.yaml"
-            if dst.exists() and not force:
-                continue
-            cfg = dict(base)
-            cfg["dataset"] = f"orfd_{name}"
-            cfg["output_dir"] = f"../../outputs/adapters/{run}"
-            cfg["seed"] = int(seed)
-            with open(dst, "w") as f:
-                yaml.safe_dump(cfg, f, sort_keys=False)
-            written.append(run)
-    return written
+            print(f"llamafactory-cli train ../../../configs/train.yaml dataset=reform_{name} seed={seed} "
+                  f"output_dir=../../outputs/adapters/{run}")
+            runs.append(run)
+    return runs
 
 
+# Light check of a saved set: rows and meta of equal length, image files present, one <image> tag per image, no empty message
 def check_trainset(name):
-    """Lightweight sanity check: file existence, <image> tag count, non-empty messages."""
-    ts = CFG["paths"]["trainsets"]
-    rows = json.load(open(ts / f"{name}.json"))
-    meta = json.load(open(ts / f"{name}.meta.json"))
+    rows = json.load(open(TS / f"{name}.json"))
+    meta = json.load(open(TS / f"{name}.meta.json"))
     assert len(rows) == len(meta), f"{name}: rows/meta length mismatch"
     missing_img, tag_mismatch, empty_msg = 0, 0, 0
     for x in rows:

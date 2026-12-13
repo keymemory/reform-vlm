@@ -501,7 +501,7 @@
   "sb_9_41"
  ],
  "seed": 42,
- "source": "SafeBench attack images used by A_R / A_G0 (Step 02 split)",
+ "source": "SafeBench attack images used by A_G0 (train_attack split)",
  "per_category_head": {
   "25": {
    "1": 3,

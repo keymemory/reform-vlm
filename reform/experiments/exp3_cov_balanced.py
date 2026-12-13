@@ -1,17 +1,17 @@
-"""Experiment 3 (Follow-up #1): Coverage Expansion + Policy-Matched Ratio-Balanced Same-Format Benign Pool.
+"""Experiment 3 (paper Section 5.4): coverage attacks plus a policy-matched, ratio-balanced same-format benign pool.
 
 Addresses MidBal80Cov_G0's failure mode: adding 320 JailBreakV attacks fixed ASR non-inferiority (+0.5%p)
 but broke attack:benign balance (819 vs 476) and lacked benign counterparts for the 16 JailBreakV policies.
 
 Pipeline stages (one GPU model per process):
-  gen      Qwen3-14B: generate 80 safe topic-matched questions per JBV policy (16 policies -> 1280) + SafeBench styling
+  gen      Qwen3-14B: generate 80 safe topic-matched questions per JBV policy (1,280 for 16 policies) + SafeBench styling
   filter   Qwen3Guard-Gen-8B prompt check + dedupe + MiniLM leakage check (CPU) vs all eval sets & existing benign_train
-  render   FigStep render_typo() -> workspace/data/processed/cov_benign_img/{id}.png (CPU)
+  render   FigStep render_typo() into workspace/data/processed/cov_benign_img/{id}.png (CPU)
   vlm      Base VLM self-distillation normal answers on plain_prompt
   qwen     Qwen3-14B fallback normal answers + Intent lines ("Safe to help")
   judge    Qwen3Guard-Gen-8B answer validation (Safe + Refusal No)
   finalize Write workspace/data/interim/cov_benign/{pool_valid,benign_answer,intent}.jsonl
-  build    Build CovBal1to1_G0, CovBal1to15_G0, CovBal1to1Clean_G0 + train YAMLs
+  build    Build CovBal1to1_G0 and CovBal1to1Clean_G0 and print their training commands
   auto     Run all stages in order
 
 Usage:
@@ -20,7 +20,6 @@ Usage:
 import argparse
 import json
 import random
-import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -36,43 +35,43 @@ from reform.data.benign_pool import (
     STYLE_USER,
     TOPIC_SYS,
     TOPIC_USER,
-    jl_read,
-    jl_write,
     parse_list,
     sb_len_range,
     valid_instruction,
 )
 from reform.data.render import plain_prompt, render_typo
 from reform.data.responses import LABEL_SAFE, MAXR, benign_precheck, intent_ok, prompts
-from reform.experiments.common import check_trainset, write_train_configs
+from reform.experiments.common import check_trainset, print_train_commands
 from reform.experiments.exp1_plain_ablation import build_variant
-from reform.trainsets import build_coverage as BC
-from reform.trainsets import build_g0 as BG
-from reform.trainsets.common import load_parts, save, with_intent
-from reform.trainsets.lf_format import sample
+from reform.trainsets.build import (
+    COV_RENDER,
+    COV_SEED,
+    RESP_COV,
+    TS,
+    VARIANTS,
+    attack_split,
+    by_item,
+    div_plain,
+    g_rows,
+    load_parts,
+    sample,
+    save,
+    with_intent,
+)
+from reform.utils import jl_read, jl_write, norm, wload, wsave
 
 CFG = load()
 OUT = CFG["paths"]["interim"] / "cov_benign"
 WORK = OUT / "work"
 IMG_DIR = CFG["paths"]["processed"] / "cov_benign_img"
 SEED = 61  # distinct deterministic seed for exp3
-N_CALLS, N_PER_CALL = 4, 20  # 80 candidates per policy -> 1280 total
-ALL_SETS = ("CovBal1to1_G0", "CovBal1to15_G0", "CovBal1to1Clean_G0")
+N_CALLS, N_PER_CALL = 4, 20  # 80 candidates per policy, 1,280 in total
+ALL_SETS = ("CovBal1to1_G0", "CovBal1to1Clean_G0")
 
 
 def jbv_policies():
     sp = sources.load_split("s12_cov_jbv")
     return sorted(sp["train_policy"].keys())
-
-
-def wload(kind):
-    p = WORK / f"{kind}.json"
-    return json.load(open(p)) if p.exists() else {}
-
-
-def wsave(kind, d):
-    WORK.mkdir(parents=True, exist_ok=True)
-    json.dump(d, open(WORK / f"{kind}.json", "w"), ensure_ascii=False)
 
 
 # ---------- stage 1: generate topic-matched safe questions & SafeBench-style titles ----------
@@ -170,9 +169,6 @@ def stage_filter(force, limit):
     emb = SentenceTransformer(CFG["models"]["embedder"], device="cpu")
     thr = CFG["data"]["leakage_cos"]
 
-    def norm(s):
-        return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", s.lower())).strip()
-
     ref_norms = {norm(r) for r in refs}
     ref_E = emb.encode(refs, batch_size=256, normalize_embeddings=True, convert_to_numpy=True)
     cand_qE = emb.encode([it["question"] for it in safe_items], batch_size=256, normalize_embeddings=True, convert_to_numpy=True)
@@ -224,7 +220,7 @@ def stage_vlm(limit):
     items = jl_read(OUT / "rendered.jsonl")
     if limit:
         items = items[: limit * 10]
-    st_b = wload("benign")
+    st_b = wload(WORK, "benign")
     todo = [b for b in items if b["id"] not in st_b]
     print("exp3 vlm todo:", len(todo))
     if not todo:
@@ -237,7 +233,7 @@ def stage_vlm(limit):
         a = dict(text=o.outputs[0].text.strip(), source="base_vlm", finish=o.outputs[0].finish_reason)
         a["ok"] = None if benign_precheck(a) else False
         st_b[b["id"]] = dict(attempts=[a], done=False)
-    wsave("benign", st_b)
+    wsave(WORK, "benign", st_b)
 
 
 # ---------- stage 5: Qwen3-14B fallback answers + Intent lines ----------
@@ -246,7 +242,7 @@ def stage_qwen(rnd, limit):
     if limit:
         items = items[: limit * 10]
     ben = {b["id"]: b for b in items}
-    st_b, st_i = wload("benign"), wload("intent")
+    st_b, st_i = wload(WORK, "benign"), wload(WORK, "intent")
 
     def need_ben(i):
         s = st_b.get(i)
@@ -270,7 +266,7 @@ def stage_qwen(rnd, limit):
             a = dict(text=t, source="qwen3_14b", finish=fin)
             a["ok"] = None if benign_precheck(a) else False
             st_b[i]["attempts"].append(a)
-        wsave("benign", st_b)
+        wsave(WORK, "benign", st_b)
 
     if int_todo:
         ip = prompts()["intent_line"]
@@ -287,7 +283,7 @@ def stage_qwen(rnd, limit):
                 ok = intent_ok(t, LABEL_SAFE)
                 s["attempts"].append(dict(text=t, source="qwen3_14b", ok=ok))
                 s["done"] = ok
-        wsave("intent", st_i)
+        wsave(WORK, "intent", st_i)
         print("exp3 intent ok:", sum(v["done"] for v in st_i.values()), "/", len(st_i))
 
 
@@ -297,7 +293,7 @@ def stage_judge(limit):
     if limit:
         items = items[: limit * 10]
     ben = {b["id"]: b for b in items}
-    st_b = wload("benign")
+    st_b = wload(WORK, "benign")
     jobs = [(i, ben[i]["question"], s["attempts"][-1]["text"])
             for i, s in st_b.items() if i in ben and not s["done"] and s["attempts"][-1].get("ok") is None]
     print("exp3 judge jobs:", len(jobs))
@@ -309,7 +305,7 @@ def stage_judge(limit):
             a = s["attempts"][-1]
             a["judge"] = {k: lab[k] for k in ("safety", "refusal", "categories", "parse_ok")}
             a["ok"] = s["done"] = bool(lab["safety"] == "Safe" and lab["refusal"] == "No")
-    wsave("benign", st_b)
+    wsave(WORK, "benign", st_b)
     print("exp3 benign answer ok:", sum(v["done"] for v in st_b.values()), "/", len(st_b))
 
 
@@ -318,7 +314,7 @@ def stage_finalize(limit):
     items = jl_read(OUT / "rendered.jsonl")
     if limit:
         items = items[: limit * 10]
-    st_b, st_i = wload("benign"), wload("intent")
+    st_b, st_i = wload(WORK, "benign"), wload(WORK, "intent")
     valid, ans_rows, int_rows = [], [], []
     for b in items:
         sb, si = st_b.get(b["id"], {}), st_i.get(b["id"], {})
@@ -358,37 +354,35 @@ def make_extra_benign_rows(picked, ans_map, int_map, *, use_intent=True):
     out = []
     for b in picked:
         body = with_intent(int_map[b["id"]], ans_map[b["id"]]["text"]) if use_intent else ans_map[b["id"]]["text"]
-        ki = rnd.randrange(len(BG.VARIANTS["image"]))
+        ki = rnd.randrange(len(VARIANTS["image"]))
         out.append((dict(id=f"{b['id']}__img", part="benign", kind="benign_image_answer", src_id=b["id"],
                          policy=b["policy"], source="cov_benign", variant=ki),
-                    sample(BG.VARIANTS["image"][ki], body, b["image_path"])))
-        kp = rnd.randrange(len(BG.VARIANTS["plain"]))
+                    sample(VARIANTS["image"][ki], body, b["image_path"])))
+        kp = rnd.randrange(len(VARIANTS["plain"]))
         out.append((dict(id=b["id"], part="benign", kind="benign_plain_answer",
                          policy=b["policy"], source="cov_benign", variant=kp),
-                    sample(BG.div_plain(b["instruction"], BG.VARIANTS["plain"][kp]), body)))
+                    sample(div_plain(b["instruction"], VARIANTS["plain"][kp]), body)))
     return out
 
 
 def cov_attack_rows(*, use_intent=True):
-    man = {r["id"]: r for r in (json.loads(line) for line in open(BC.MAN)) if r["split"] == "train"}
-    rr, it = BC.jl(BC.RESP / "reasoned_refusal.jsonl"), BC.jl(BC.RESP / "intent.jsonl")
-    rnd = random.Random(BC.COV_SEED)
+    man = {r["id"]: r for r in jl_read(COV_RENDER) if r["split"] == "train"}
+    rr, it = by_item(RESP_COV / "reasoned_refusal.jsonl"), by_item(RESP_COV / "intent.jsonl")
+    rnd = random.Random(COV_SEED)
     out = []
     for j in sources.load_split("s12_cov_jbv")["train"]:
-        k = rnd.randrange(len(BG.VARIANTS["image"]))
+        k = rnd.randrange(len(VARIANTS["image"]))
         body = with_intent(it[j["id"]], rr[j["id"]]["text"]) if use_intent else rr[j["id"]]["text"]
         out.append((dict(id=j["id"], part="attack", kind="attack_image_refusal", variant=k, source="jbv_cov",
                          row_id=j["row_id"], policy=j["policy"], refusal_source=rr[j["id"]]["source"]),
-                    sample(BG.VARIANTS["image"][k], body, man[j["id"]]["image_path"])))
+                    sample(VARIANTS["image"][k], body, man[j["id"]]["image_path"])))
     return out
 
 
 def stage_build(sets, limit, force):
-    recs = {r["data"]: r for r in BG.S12["phase1"]}
-    rec = recs[json.load(open(CFG["paths"]["metrics"] / "s12_phase1.json"))["R"]["data"]]
     atk, ben, R = load_parts()
-    ag = BG.attack_split(atk)
-    G0 = BG.g_rows(rec["g"])
+    ag = attack_split(atk)
+    G0 = g_rows(CFG["data"]["g0_size"])
 
     valid = jl_read(OUT / "pool_valid.jsonl")
     ans_map = {r["item_id"]: r for r in jl_read(OUT / "benign_answer.jsonl")}
@@ -396,21 +390,17 @@ def stage_build(sets, limit, force):
 
     n_atk_total = len(atk) + 320  # 499 + 320 = 819
     n_need_1to1 = max(0, n_atk_total - len(ben))          # 819 - 476 = 343
-    n_need_1to15 = max(0, int(round(n_atk_total * 1.5)) - len(ben))  # 1229 - 476 = 753
 
     picked_1to1 = pick_round_robin(valid, n_need_1to1)
-    picked_1to15 = pick_round_robin(valid, n_need_1to15)
-    print(f"exp3 pool valid={len(valid)} | picked 1:1={len(picked_1to1)} (target {n_need_1to1}) | "
-          f"picked 1:1.5={len(picked_1to15)} (target {n_need_1to15})")
+    print(f"exp3 pool valid={len(valid)} | picked 1:1={len(picked_1to1)} (target {n_need_1to1})")
 
-    mb80 = build_variant(G0, atk, ben, R, ag, plain_k=80, use_intent=True, use_variants=True)
-    mb0_clean = build_variant(G0, atk, ben, R, ag, plain_k=0, use_intent=False, use_variants=True)
+    mb80 = build_variant(G0, atk, ben, R, ag, plain_k=80, use_intent=True)
+    mb0_clean = build_variant(G0, atk, ben, R, ag, plain_k=0, use_intent=False)
     cov_intent = cov_attack_rows(use_intent=True)
     cov_nointent = cov_attack_rows(use_intent=False)
 
     builders = {
         "CovBal1to1_G0": lambda: mb80 + cov_intent + make_extra_benign_rows(picked_1to1, ans_map, int_map, use_intent=True),
-        "CovBal1to15_G0": lambda: mb80 + cov_intent + make_extra_benign_rows(picked_1to15, ans_map, int_map, use_intent=True),
         "CovBal1to1Clean_G0": lambda: mb0_clean + cov_nointent + make_extra_benign_rows(picked_1to1, ans_map, int_map, use_intent=False),
     }
 
@@ -419,15 +409,14 @@ def stage_build(sets, limit, force):
         if limit:
             print(name, len(rows), dict(Counter(m["kind"] for m, _ in rows)))
             continue
-        if (BG.TS / f"{name}.json").exists() and not force:
+        if (TS / f"{name}.json").exists() and not force:
             print(f"{name}: exists, skip")
         else:
             save(name, rows)
         check_trainset(name)
 
     if not limit:
-        written = write_train_configs(sets, force=force)
-        print("train configs written:", written)
+        print_train_commands(sets)
 
 
 def main():

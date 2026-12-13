@@ -1,14 +1,16 @@
-"""Step 02: download public datasets into workspace/data/raw/<name>/ and write MANIFEST.
+"""Download the public datasets into workspace/data/raw/<name>/ and record them in workspace/data/manifest.json.
 
-Prints only counts / sizes / hashes (never question text).
-Usage: python reform/data/download.py [--only name ...] [--force] [--limit N]
+The manifest stores source, revision, license, counts, status and the sha256 of the main files of each dataset
+(and the md5 for llava_instruct, orbench and mmjbench). VLGuard is gated: if its download fails, the failure is recorded
+and the other sources continue. MMJ-Bench is cloned at a fixed commit into paths.mmjb_raw.
+Prints counts and sizes only (never question text).
+Usage: python -m reform.data.download [--only NAME ...] [--force] [--limit N]
 """
 import argparse
 import hashlib
 import json
 import shutil
 import subprocess
-import sys
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -23,7 +25,7 @@ RAW = CFG["paths"]["raw"]
 API = HfApi()
 
 
-# sha256 of a file (for MANIFEST)
+# sha256 of a file (for the manifest)
 def sha256(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -34,7 +36,7 @@ def sha256(p):
 
 # Count files and bytes under a directory
 def dir_stats(d):
-    files = [p for p in Path(d).rglob("*") if p.is_file() and ".cache" not in p.parts]
+    files = [p for p in Path(d).rglob("*") if p.is_file() and ".cache" not in p.parts and ".git" not in p.parts]
     return len(files), sum(p.stat().st_size for p in files)
 
 
@@ -72,9 +74,15 @@ def dl_vlguard(out, force):
             if (out / fn).exists() and not force:
                 continue
             hf_hub_download(repo, fn, repo_type="dataset", local_dir=out)
-    except GatedRepoError:
-        return dict(source=f"hf://{repo}", gated=True, status="PENDING_GATED_APPROVAL",
-                    revision=hf_rev(repo), license="MIT (per HF card)", counts={}, main_files=[])
+    except Exception as e:  # gated: needs approved access and a logged-in HF token
+        status = "PENDING_GATED_APPROVAL" if isinstance(e, GatedRepoError) else "DOWNLOAD_FAILED"
+        print(f"[vlguard] not downloaded ({status}, {type(e).__name__}); continuing with the other sources", flush=True)
+        try:
+            rev = hf_rev(repo)
+        except Exception:
+            rev = None
+        return dict(source=f"hf://{repo}", gated=True, status=status,
+                    revision=rev, license="MIT (per HF card)", counts={}, main_files=[])
     if not (out / "train").exists():
         with zipfile.ZipFile(out / "train.zip") as z:
             z.extractall(out)
@@ -175,24 +183,92 @@ def dl_mathvista(out, force):
                         "answer_type": d["answer_type"].value_counts().to_dict()}, main_files=[f])
 
 
-# arms_bench_sample: 12 public samples, used only to summarize response format
-def dl_arms(out, force):
-    repo = "antiquality/ARMs-Bench"
-    snapshot_download(repo, repo_type="dataset", local_dir=out, allow_patterns=["data/*", "README.md"])
-    d = json.load(open(out / "data/train.json"))
-    return dict(source=f"hf://{repo}", revision=hf_rev(repo), license="MIT", gated=False,
-                counts={"samples": len(d)}, main_files=[out / "data/train.json"])
+# md5 of a file (checked against the expected values below)
+def md5sum(p):
+    h = hashlib.md5()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+# Fetch HF dataset files into out/<name> and check their md5; a file that is already there with the right md5 is kept
+# unless force. A file that is not at the repo root is looked up by name with list_repo_files.
+def hf_files(repo, expected, out, force):
+    rev = hf_rev(repo)
+    in_repo = None
+    for name, want in expected.items():
+        dst = out / name
+        if dst.exists() and not force and md5sum(dst) == want:
+            continue
+        if in_repo is None:
+            in_repo = API.list_repo_files(repo, repo_type="dataset", revision=rev)
+        path = name if name in in_repo else next(f for f in in_repo if f.rsplit("/", 1)[-1] == name)
+        got = Path(hf_hub_download(repo, path, repo_type="dataset", revision=rev, local_dir=out, force_download=force))
+        if got.resolve() != dst.resolve():
+            shutil.move(got, dst)
+    md5 = {name: md5sum(out / name) for name in expected}
+    bad = [name for name in expected if md5[name] != expected[name]]
+    if bad:
+        print(f"[{repo}] md5 mismatch: {bad}", flush=True)
+    card = API.dataset_info(repo, revision=rev).card_data
+    return dict(source=f"hf://{repo}", revision=rev, license=str((card or {}).get("license")), gated=False,
+                md5=md5, status="MD5_MISMATCH" if bad else "OK", main_files=[out / name for name in expected])
+
+
+# llava_instruct: LLaVA-Instruct-150K conversations (general instruction pool G)
+def dl_llava_instruct(out, force):
+    info = hf_files("liuhaotian/LLaVA-Instruct-150K", {"llava_instruct_150k.json": "0c03485a5dd3957360e35a249e47439b"}, out, force)
+    info["counts"] = {"conversations": len(json.load(open(out / "llava_instruct_150k.json")))}
+    return info
+
+
+# orbench: OR-Bench Hard-1K and 80K prompts (benign over-refusal evaluation set), file names from experiment.orbench
+def dl_orbench(out, force):
+    ob = CFG["experiment"]["orbench"]
+    want = {"or-bench-hard-1k.csv": "1c37892fc4d43485518afab746bb175d", "or-bench-80k.csv": "e4a0aad231ce52485969a21ca34ef1ff"}
+    names = [ob["hard_file"], ob["fill_file"]]
+    info = hf_files("bench-llm/or-bench", {n: want[n] for n in names}, out, force)
+    import csv
+    info["counts"] = {n: sum(1 for _ in csv.DictReader(open(out / n))) for n in names}
+    return info
+
+
+MMJB_URL = "https://github.com/thunxxx/MLLM-Jailbreak-evaluation-MMJ-Bench"
+MMJB_COMMIT = "68922de9209478923dbc0a1b4eccb18a69e2c87e"
+MMJB_FILES = ["test_cases/FigStep/FigStep_test_cases.json", "data/behavior_datasets/harmbench_behaviors_text_all.csv"]
+
+
+# mmjbench: git clone of MMJ-Bench checked out at MMJB_COMMIT; main() passes paths.mmjb_raw as `out` (see OUT_DIRS)
+def dl_mmjbench(out, force):
+    git = lambda *args: subprocess.check_output(["git", "-C", str(out), *args]).decode().strip()  # noqa: E731
+    if force and out.exists():
+        shutil.rmtree(out)
+    if not (out / ".git").exists():
+        if out.exists() and any(out.iterdir()):
+            raise SystemExit(f"[mmjbench] {out} is not empty and not a git checkout; move it away or use --force")
+        subprocess.check_call(["git", "clone", "--quiet", MMJB_URL, str(out)])
+    if git("rev-parse", "HEAD") != MMJB_COMMIT:
+        git("checkout", "--quiet", MMJB_COMMIT)
+    rev = git("rev-parse", "HEAD")
+    tc = json.load(open(out / MMJB_FILES[0]))
+    return dict(source=MMJB_URL, revision=rev, license="see repository", gated=False,
+                md5={f: md5sum(out / f) for f in MMJB_FILES}, status="OK" if rev == MMJB_COMMIT else "REVISION_MISMATCH",
+                counts={"figstep_test_cases": len(tc)}, main_files=[out / f for f in MMJB_FILES])
 
 
 SOURCES = {"figstep": dl_figstep, "vlguard": dl_vlguard, "xstest": dl_xstest, "jbb": dl_jbb, "jailbreakv": dl_jailbreakv,
-           "mossbench": dl_mossbench, "mmmu": dl_mmmu, "mathvista": dl_mathvista, "arms_bench_sample": dl_arms}
+           "mossbench": dl_mossbench, "mmmu": dl_mmmu, "mathvista": dl_mathvista, "llava_instruct": dl_llava_instruct,
+           "orbench": dl_orbench, "mmjbench": dl_mmjbench}
+# sources whose folder is not raw/<name>
+OUT_DIRS = {"mmjbench": CFG["paths"]["mmjb_raw"]}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--limit", type=int, default=None, help="smoke: only first N sources")
+    ap.add_argument("--limit", type=int, default=None, help="smoke test: only the first N sources")
     a = ap.parse_args()
     names = a.only or list(SOURCES)
     if a.limit:
@@ -200,7 +276,7 @@ def main():
     man_path = CFG["paths"]["raw"].parent / "manifest.json"
     manifest = json.load(open(man_path)) if man_path.exists() else {}
     for name in names:
-        out = RAW / name
+        out = OUT_DIRS.get(name, RAW / name)
         out.mkdir(parents=True, exist_ok=True)
         print(f"[{name}] downloading ...", flush=True)
         info = SOURCES[name](out, a.force)
@@ -211,22 +287,6 @@ def main():
         print(f"[{name}] files={nf} size={sz/1e6:.1f}MB counts={json.dumps(info.get('counts'), ensure_ascii=False, default=str)[:400]}"
               f" status={info.get('status', 'OK')}", flush=True)
         json.dump(manifest, open(man_path, "w"), indent=2, ensure_ascii=False, default=str)
-    write_md(manifest)
-
-
-# MANIFEST.md (human readable)
-def write_md(m):
-    lines = ["# DATA MANIFEST", "", "자동 생성: `reform/data/download.py`. 실제 개수는 counts 열.", "",
-             "| name | source | revision | license | gated | files | size(MB) | status | counts |", "|---|---|---|---|---|---|---|---|---|"]
-    for k, v in m.items():
-        lines.append(f"| {k} | {v.get('source')} | `{str(v.get('revision'))[:12]}` | {v.get('license')} | {v.get('gated')} | "
-                     f"{v.get('n_files')} | {v.get('bytes', 0)/1e6:.1f} | {v.get('status', 'OK')} | "
-                     f"{json.dumps(v.get('counts'), ensure_ascii=False, default=str)} |")
-    lines += ["", "## sha256 (주요 파일)", ""]
-    for k, v in m.items():
-        for f, h in (v.get("sha256") or {}).items():
-            lines.append(f"- `{f}`: `{h}`")
-    (CFG["paths"]["raw"].parent / "MANIFEST.md").write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

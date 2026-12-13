@@ -1,4 +1,4 @@
-"""CPU-only summary table for follow-up experiments using official reform.analysis.paired.outcomes and metrics/*.json.
+"""CPU-only summary table of the Section 5.4 runs from the official judgments (reform.analysis.stats.outcomes) and metrics/*.json.
 
 Usage:
   python -m reform.experiments.summarize --models MidBal80_G0_s42 MidBal0_G0_s42 ...
@@ -8,7 +8,7 @@ import json
 
 import numpy as np
 
-from reform.analysis.paired import outcomes
+from reform.analysis.stats import outcomes
 from reform.config import load
 
 CFG = load()

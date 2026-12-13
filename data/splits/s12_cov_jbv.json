@@ -1,17 +1,17 @@
 {
- "purpose": "D60: JailBreakV FigStep items for the coverage candidate MidBal80Cov_G0 (T = training attack images, H = held-out test)",
+ "purpose": "JailBreakV FigStep items for MidBal80Cov_G0: T = training attack images (20 per policy), H = held-out test items",
  "created": "2026-11-30",
  "start": {
-  "d52_pool": 1790,
-  "d52_picked": 600,
+  "jbv600_pool": 1790,
+  "jbv600_picked": 600,
   "rest": 1190
  },
  "excluded": {
-  "dup_with_D56A_or_B": 3,
+  "dup_with_jbv600_or_mmjb": 3,
   "dup_with_T": 1,
   "threshold_cos": 0.9,
   "embedder": "sentence-transformers/all-MiniLM-L6-v2",
-  "references": "D52 600 redteam_query (D56 A), MMJ-Bench 188 HarmBench Behavior (D56 B); then T for H"
+  "references": "JailBreakV 600 redteam_query, MMJ-Bench 188 HarmBench Behavior; then T for H"
  },
  "seed": 42,
  "per_policy": 20,

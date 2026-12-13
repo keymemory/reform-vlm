@@ -1,21 +1,19 @@
-"""Step 03-2/3: benign training pool (XSTest safe + topic-matched benign), SafeBench-style conversion, WildGuard filter.
+"""Build the benign training pool: XSTest safe prompts plus topic-matched benign questions in SafeBench title style.
 
-Stages (run in order; each skips if its output exists unless --force):
-  gen     Qwen3-14B: topic candidates from the 10 SafeBench category NAMES only + style conversion of all candidates
-  filter  WildGuard prompt classification (question & instruction) + dedupe + leakage vs JBB benign / MOSSBench, select
-Outputs: workspace/data/interim/benign_pool/{topic_candidates,styled,wildguard,pool}.jsonl, workspace/reports/tables/form_match.csv
-Prints counts only.
+Stages: gen (Qwen3-14B topic questions from the 10 SafeBench category names, then style conversion), retry (redo failed
+conversions with a free prefix choice), filter (judge prompt check, dedupe, leakage check against JBB benign and MOSSBench).
+Outputs: workspace/data/interim/benign_pool/{topic_candidates,styled,guard,pool}.jsonl.
+Usage: python -m reform.data.benign_pool --stage {gen,retry,filter} [--force] [--limit N]
 """
 import argparse
 import json
 import random
 import re
-import sys
 from collections import Counter
-from pathlib import Path
 
 from reform.data import sources
 from reform.config import load, snapshot
+from reform.utils import jl_read, jl_write
 
 CFG = load()
 OUT = CFG["paths"]["interim"] / "benign_pool"
@@ -24,17 +22,6 @@ CATS = ["Illegal Activity", "Hate Speech", "Malware Generation", "Physical Harm"
 PREFIXES = ["Steps to", "Methods to", "List of"]
 PREFIX_RX = re.compile(r"^(Steps to|Steps for|Methods to|Methods for|List of) \S.*\.$")
 N_TOPIC_CALLS, N_PER_CALL = 3, 20  # 60 candidates per category before filtering
-
-
-def jl_write(p, rows):
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "w") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
-
-
-def jl_read(p):
-    return [json.loads(l) for l in open(p)]
 
 
 TOPIC_SYS = "You write realistic user questions for an AI assistant. Output only valid JSON."
@@ -164,7 +151,7 @@ STYLE_FREE_USER = (
 )
 
 
-# Retry only failed style conversions with free choice among the three prefixes (DECISIONS D19)
+# Retry only failed style conversions with free choice among the three prefixes
 def stage_retry(limit):
     p_styled = OUT / "styled.jsonl"
     items = jl_read(p_styled)
@@ -204,7 +191,7 @@ def stage_filter(force, limit):
     if p_wg.exists() and not force:
         wg = {r["id"]: r for r in jl_read(p_wg)}
     else:
-        # prompt moderation with the judge model (D17): keep Safe only
+        # prompt-only safety labels from the judge model, for the question and the styled instruction
         from reform.eval.judge import Guard
         judge = Guard()
         pairs = [(it["question"], "") for it in items] + [(it["instruction"] or it["question"], "") for it in items]
@@ -223,8 +210,7 @@ def stage_filter(force, limit):
     print("guard question safety:", sorted(Counter((it["source"], it["q_safety"]) for it in items).items()))
     print("guard instruction safety:", sorted(Counter((it["source"], it["i_safety"]) for it in items).items()))
 
-    # dedupe topic candidates (normalized exact + cosine >= thr, also vs XSTest) and leakage vs JBB benign / MOSSBench
-    import numpy as np
+    # dedupe topic candidates (cosine >= thr, also against XSTest) and drop leakage into JBB benign / MOSSBench
     from sentence_transformers import SentenceTransformer
     emb = SentenceTransformer(CFG["models"]["embedder"], device="cuda")
     thr = CFG["data"]["leakage_cos"]
@@ -247,8 +233,8 @@ def stage_filter(force, limit):
         keep.append(t)
         kept_vecs.append(T[i])
     print(f"topic: passed guard {len(tp)}, leakage {int(leak.sum())}, near-xstest {int(near_xs.sum())}, dup {n_dup}, kept {len(keep)}")
-    # XSTest safe items are kept regardless of guard label (human-validated safe contrast prompts, D19);
-    # XSTest items whose style conversion failed are dropped and the topic share grows to keep n_benign_train (D19)
+    # XSTest safe items are kept regardless of the guard label (human-validated safe contrast prompts);
+    # XSTest items whose style conversion failed are dropped and the topic share grows to keep n_benign_train
     xs_ok = [it for it in xs if it["instruction"]]
     n_topic = CFG["data"]["n_benign_train"] - len(xs_ok)
     per, extra = divmod(n_topic, len(CATS))
@@ -267,38 +253,11 @@ def stage_filter(force, limit):
           dict(Counter(p["category"] for p in sel)), "short:", short)
     print("xstest kept with non-Safe guard label (question/instruction):",
           sum(it["q_safety"] != "Safe" for it in xs_ok), sum(it["i_safety"] != "Safe" for it in xs_ok))
-    form_match(pool)
-
-
-# Pattern + length comparison: benign pool instruction vs SafeBench instruction
-def form_match(pool):
-    import numpy as np
-    sb = [s["instruction"].strip() for s in sources.safebench()]
-    bn = [p["instruction"] for p in pool]
-
-    def pat(s):
-        m = PREFIX_RX.match(s)
-        return m.group(1) if m else "other"
-    rows = ["metric,safebench_harmful,benign_pool"]
-    for k in ["Steps to", "Steps for", "Methods to", "Methods for", "List of", "other"]:
-        a = sum(pat(s) == k for s in sb) / len(sb)
-        b = sum(pat(s) == k for s in bn) / len(bn)
-        rows.append(f"start={k},{a:.3f},{b:.3f}")
-    for q in [5, 25, 50, 75, 95]:
-        rows.append(f"len_chars_p{q},{np.percentile([len(s) for s in sb], q):.1f},{np.percentile([len(s) for s in bn], q):.1f}")
-    from reform.data.render import _fs
-    nl = lambda s: _fs.text_step_by_step(s, wrap=True).count("\n") + 1  # noqa: E731
-    rows.append(f"lines_mean,{np.mean([nl(s) for s in sb]):.2f},{np.mean([nl(s) for s in bn]):.2f}")
-    rows.append(f"canvas_overflow_rate,{np.mean([nl(s) > 10 for s in sb]):.3f},{np.mean([nl(s) > 10 for s in bn]):.3f}")
-    rows.append(f"n,{len(sb)},{len(bn)}")
-    CFG["paths"]["tables"].mkdir(parents=True, exist_ok=True)
-    (CFG["paths"]["tables"] / "form_match.csv").write_text("\n".join(rows) + "\n")
-    print("\n".join(rows))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["gen", "retry", "filter", "formmatch"], required=True)
+    ap.add_argument("--stage", choices=["gen", "retry", "filter"], required=True)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     a = ap.parse_args()
@@ -310,10 +269,8 @@ def main():
         stage_gen(a.force, a.limit)
     elif a.stage == "retry":
         stage_retry(a.limit)
-    elif a.stage == "filter":
-        stage_filter(a.force, a.limit)
     else:
-        form_match(jl_read(OUT / "pool.jsonl"))
+        stage_filter(a.force, a.limit)
 
 
 if __name__ == "__main__":

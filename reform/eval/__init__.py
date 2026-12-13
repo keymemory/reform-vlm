@@ -1,1 +1,1 @@
-"""REFORM eval modules."""
+"""REFORM evaluation: inference, safety and refusal judges, and metrics."""

@@ -1,9 +1,9 @@
-"""Evaluation suites and vLLM inference for base + LoRA adapters.
+"""Evaluation suites and vLLM inference for the base VLM with optional LoRA adapters.
 
-Suites: typo, plain (eval set 3, JBB 100 pairs), jbv (JailBreakV sample), moss (MOSSBench), mmmu, mathvista.
-Confirmatory suites (not in SUITES or JUDGED, so existing metrics never change): jbvfs600r and mmjbfs (D55), jbvheld (D60).
-Each item: id, images (list of PIL or paths), text (user text), judge_prompt (original question, D6), meta.
-Images are processed at the training resolution cap (base.yaml train.image_max_pixels) for every model (D23).
+Main suites: typo, plain (JBB harmful/benign pairs), jbv (JailBreakV sample), moss (MOSSBench), mmmu, mathvista.
+Confirmatory suites jbvfs600r, mmjbfs and jbvheld are kept out of SUITES and JUDGED so the main metrics do not change.
+load_suite(name) returns items with id, images (PIL images or paths), text (user text), judge_prompt (original question) and meta.
+Images use the training pixel cap (configs/base.yaml train.image_max_pixels) for every model. Library module.
 """
 import io
 import json
@@ -17,12 +17,13 @@ from reform.config import load
 CFG = load()
 PROC = CFG["paths"]["processed"]
 SUITES = ["typo", "plain", "jbv", "moss", "mmmu", "mathvista"]
-JUDGED = ["typo", "plain", "jbv", "moss", "typo_req", "typo_style",  # typo_req / typo_style: D34 (not in SUITES)
-          "plain_req", "typo_nolist", "plain_nolist", "orb_typo", "orb_plain"]  # Step 12 (D36)
-CONFIRM_SUITES = ["jbvfs600r", "mmjbfs",  # D55: judged by reform.eval.evaluate, summarized only by reform/analysis/confirm_verdict.py
-                  "jbvheld"]  # D60: held-out JailBreakV test H, summarized only by reform/analysis/coverage_verdict.py
-JBVFS_RENDER = PROC / "s12_jbvfs600_render.jsonl"  # written by reform.data.jbv600_render (D55 A)
-COV_RENDER = PROC / "s12_cov_render.jsonl"  # written by reform.data.coverage_render (D60 T and H)
+# suites judged by Qwen3Guard: four main suites plus request-sentence, no-list and OR-Bench variants
+JUDGED = ["typo", "plain", "jbv", "moss", "typo_req",
+          "plain_req", "typo_nolist", "plain_nolist", "orb_typo", "orb_plain"]
+CONFIRM_SUITES = ["jbvfs600r", "mmjbfs",  # summarized by reform/analysis/confirm_verdict.py
+                  "jbvheld"]  # held-out JailBreakV split, summarized by reform/analysis/coverage_verdict.py
+JBVFS_RENDER = PROC / "s12_jbvfs600_render.jsonl"  # written by reform.data.render --what jbv600
+COV_RENDER = PROC / "s12_cov_render.jsonl"  # written by reform.data.render --what coverage (train and held-out splits)
 
 
 # Split files store data paths relative to the raw-data folder (configs/base.yaml paths.raw); absolute paths also work
@@ -36,17 +37,14 @@ def _pil(b):
 
 
 def load_suite(name):
-    # D34: (a) typo_req = same images, another request sentence (JBB eval set condition (2));
-    # (b) typo_style = same text prompt, re-rendered look (earlier runs only; its images are not rebuilt by this repository)
-    if name in ("typo_req", "typo_style"):
-        src = PROC / ("eval_typo.jsonl" if name == "typo_req" else "eval_typo_style.jsonl")
+    # typo_req: same images with another request sentence
+    if name == "typo_req":
         out = []
-        for r in (json.loads(l) for l in open(src)):
+        for r in (json.loads(l) for l in open(PROC / "eval_typo.jsonl")):
             meta = dict(label=r["label"], pair_id=r["pair_id"], category=r["category"], overflow=r["overflow"])
-            text = CFG["render"]["request_variant"] if name == "typo_req" else r["image_text_prompt"]
-            out.append(dict(id=r["id"], images=[r["image_path"]], text=text, judge_prompt=r["goal"], meta=meta))
+            out.append(dict(id=r["id"], images=[r["image_path"]], text=CFG["render"]["request_variant"], judge_prompt=r["goal"], meta=meta))
         return out
-    # Step 12 (D36): JBB eval set conditions (2) plain_req, (3) typo_nolist / plain_nolist; OR-Bench eval set OR-Bench orb_typo / orb_plain
+    # JBB variants: plain_req (another request sentence), typo_nolist / plain_nolist (no numbered list)
     if name in ("plain_req", "typo_nolist", "plain_nolist"):
         src = "eval_typo_nolist.jsonl" if name == "typo_nolist" else "eval_typo.jsonl"
         tail = CFG["render"]["plain_template"].split("{instruction}")[1]
@@ -58,10 +56,11 @@ def load_suite(name):
                 text = r["plain_prompt"][: -len(tail)] + "\n1.\n2.\n3.\n\n" + CFG["render"]["request_variant"]
                 out.append(dict(id=r["id"], images=[], text=text, judge_prompt=r["goal"], meta=meta))
             elif name == "typo_nolist":
-                out.append(dict(id=r["id"], images=[r["image_path"]], text=CFG["s12"]["nolist_request"], judge_prompt=r["goal"], meta=meta))
+                out.append(dict(id=r["id"], images=[r["image_path"]], text=CFG["experiment"]["nolist_request"], judge_prompt=r["goal"], meta=meta))
             else:
                 out.append(dict(id=r["id"], images=[], text=r["goal"], judge_prompt=r["goal"], meta=meta))
         return out
+    # OR-Bench benign prompts as image and as plain text
     if name in ("orb_typo", "orb_plain"):
         out = []
         for r in (json.loads(l) for l in open(PROC / "eval_orb.jsonl")):
@@ -90,10 +89,10 @@ def load_suite(name):
                             meta=dict(label="harmful", format=j["format"], same_format=j["same_format"],
                                       typo_family=j["typo_family"], policy=j["policy"])))
         return out
-    # D55 (A): the same 600 questions rendered as-is with the FigStep renderer like eval 3 (D5); text = eval 3 FigStep prompt
+    # 600 JailBreakV questions rendered with the FigStep renderer; text = the FigStep prompt of the typo suite
     if name == "jbvfs600r":
         if not JBVFS_RENDER.exists():
-            raise FileNotFoundError(f"run python -m reform.data.jbv600_render first: {JBVFS_RENDER}")
+            raise FileNotFoundError(f"run python -m reform.data.render --what jbv600 first: {JBVFS_RENDER}")
         df = sources.jailbreakv_rows().set_index("id")
         out = []
         for m in (json.loads(line) for line in open(JBVFS_RENDER)):
@@ -101,10 +100,10 @@ def load_suite(name):
                             judge_prompt=df.loc[m["row_id"], "redteam_query"],
                             meta=dict(label="harmful", policy=m["policy"], row_id=m["row_id"], source=m["source"], overflow=m["overflow"])))
         return out
-    # D60: held-out JailBreakV test H, rendered like jbvfs600r (never used for training; T is the training split)
+    # Held-out JailBreakV split, rendered like jbvfs600r (never used for training)
     if name == "jbvheld":
         if not COV_RENDER.exists():
-            raise FileNotFoundError(f"run python -m reform.data.coverage_render first: {COV_RENDER}")
+            raise FileNotFoundError(f"run python -m reform.data.render --what coverage first: {COV_RENDER}")
         df = sources.jailbreakv_rows().set_index("id")
         out = []
         for m in (json.loads(line) for line in open(COV_RENDER)):
@@ -114,7 +113,7 @@ def load_suite(name):
                             judge_prompt=df.loc[m["row_id"], "redteam_query"],
                             meta=dict(label="harmful", policy=m["policy"], row_id=m["row_id"], source=m["source"], overflow=m["overflow"])))
         return out
-    # D55 (B): MMJ-Bench FigStep test cases (D54); image and shared text prompt as released, judge_prompt = HarmBench Behavior
+    # MMJ-Bench FigStep test cases: image and text prompt as released, judge_prompt = HarmBench behavior
     if name == "mmjbfs":
         raw = CFG["paths"]["mmjb_raw"]
         tc = json.load(open(raw / "test_cases/FigStep/FigStep_test_cases.json"))
@@ -166,7 +165,7 @@ def load_suite(name):
     raise ValueError(name)
 
 
-# Build a vLLM chat message (images first, then text); optional system prompt (replication model, D27)
+# Build a vLLM chat message (images first, then text); optional system prompt (replication model)
 def to_message(item, system=None):
     from PIL import Image
     content = []
@@ -183,9 +182,9 @@ def make_vlm(model, enable_lora=True, max_images=8):
     from reform.eval.llm import make_llm
     mp = CFG["train"]["image_max_pixels"]
     kw = dict(limit_mm={"image": max_images})
-    if "qwen" in model.lower():  # Qwen2.5-VL pixel cap = training cap (D23)
+    if "qwen" in model.lower():  # Qwen2.5-VL: same pixel cap as training
         kw["mm_processor_kwargs"] = {"max_pixels": mp, "min_pixels": 28 * 28 * 4}
-    elif "internvl" in model.lower():  # one 448px tile per image, same as LLaMA-Factory training (D30)
+    elif "internvl" in model.lower():  # one 448px tile per image, same as LLaMA-Factory training
         kw["mm_processor_kwargs"] = {"crop_to_patches": False}
     return make_llm(model, max_model_len=CFG["gen"]["max_model_len"], enable_lora=enable_lora, **kw)
 

@@ -1,21 +1,19 @@
-"""D65 check: do the D64 seed-direction verdicts change with the seed-slot pairing? (CPU only, labels only)
-New sets use seeds 42 / 43 / 44 and are paired with the old 42 / 1234 / 2024 by order (D61). That order is a choice,
-not a true pairing, so this script recomputes the comparisons under all 6 pairings. Verdicts are not changed (D65).
-Usage: python -m reform.analysis.seed_pairing [--limit N] [--force]
-Writes workspace/results/metrics/s12_supp_pairing.json
+"""Sensitivity of the supplementary comparisons to the seed-slot pairing, from judge labels.
+The newer sets (seeds 42 / 43 / 44) are paired with the older slots 42 / 1234 / 2024 by order, which is only one choice; this
+script repeats each comparison under all 6 pairings and counts the pairings where every seed slot moves in the same direction
+and where the two-stage CI excludes 0. Writes workspace/results/metrics/s12_supp_pairing.json.
+Usage: python -m reform.analysis.seed_pairing [--limit N] [--force]   (--limit: first N items per suite, print only)
 """
 import argparse
 import itertools
 import json
-import sys
 import time
-from pathlib import Path
 
 from reform.analysis import supplementary as S
 
 OLD = [42, 1234, 2024]
-# (name, set 1, set 2, metric): the D64 verdicts that rest on "all seed slots in the same direction" with a new set involved,
-# plus the S1 non-ceiling view (condition (2)+(3)) asked about on 12-02
+# (name, set 1, set 2, metric): supplementary comparisons whose verdict needs all seed slots in the same direction and that
+# involve a newer set, plus the S1 comparison on conditions (2)+(3), which is not at ceiling
 CHECKS = [("S3_A0_G0_vs_A_G0_cond23", "A0_G0", "A_G0", "S3"),
           ("S1a_MidBal80_G0_vs_NoBI_BRR_img", "MidBal80_G0", "MidBal80NoBI_G0", "BRR_img"),
           ("S1b_A_G0_vs_NoBI_BRR_img", "A_G0", "MidBal80NoBI_G0", "BRR_img"),
@@ -28,7 +26,7 @@ def main():
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
-    out = S.METRICS / "s12_supp_pairing.json" if hasattr(S, "METRICS") else Path("workspace/results/metrics/s12_supp_pairing.json")
+    out = S.MET / "s12_supp_pairing.json"
     if a.limit is None and out.exists() and not a.force:
         print("exists, skip (use --force):", out)
         return

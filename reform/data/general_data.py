@@ -1,21 +1,15 @@
-"""Step 12 Phase 1: general instruction data G (LLaVA-Instruct-150K, COCO train2017 images; no approval needed).
+"""Build the general instruction pool G from LLaVA-Instruct-150K conversations and their COCO train2017 images.
 
-1. seeded order (seed 42) over conversations, one conversation per image -> first --pool candidates
-2. download their COCO train2017 images (images.cocodataset.org) -> workspace/data/raw/coco_train2017/
-3. overlap check against every evaluation set:
-   image  perceptual hash (DCT pHash, 64 bit) vs eval images (typo, jbv, moss, mmmu, mathvista); Hamming <= PH_THR -> drop
-          + exact byte md5 vs eval image files
-   text   first user question vs eval texts (MOSSBench, MMMU, MathVista questions, JBB goals), MiniLM cosine >= leakage_cos
-4. keep the seeded order; G_n = first n clean candidates (G3000 within G6000)
-Outputs: workspace/data/interim/gen/g_pool.jsonl (LLaMA-Factory sharegpt messages + image), data/splits/s12_g_order.json (clean ids in
-order), workspace/results/metrics/s12_g_data.json. Prints counts only.
-Usage: python -m reform.data.general_data [--pool 7000] [--limit N]
+Conversations are taken in a seeded order (one per image) and their images are downloaded. A candidate is flagged when its image
+matches an evaluation image (pHash Hamming <= PH_THR or same md5) or its first question matches an evaluation text (MiniLM cosine
+>= leakage_cos). Outputs: workspace/data/interim/gen/g_pool.jsonl, data/splits/s12_g_order.json (clean ids in seeded order) and
+workspace/results/metrics/s12_g_data.json. Prints counts only.
+Usage: python -m reform.data.general_data [--pool 7000] [--limit N] [--force]
 """
 import argparse
 import hashlib
 import json
 import random
-import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -96,7 +90,7 @@ def eval_texts():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pool", type=int, default=7000)
-    ap.add_argument("--limit", type=int, default=None, help="smoke: pool = N, outputs with __smoke suffix")
+    ap.add_argument("--limit", type=int, default=None, help="smoke test: pool of N, outputs with a __smoke suffix")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     snapshot("s12_gen_data")

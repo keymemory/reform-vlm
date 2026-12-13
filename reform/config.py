@@ -1,4 +1,8 @@
-"""Config loader: reads configs/base.yaml and resolves `paths:` to absolute paths."""
+"""Config loader for configs/base.yaml.
+
+load() resolves `paths:` to absolute paths and creates the output folders; snapshot() saves the config used by a run;
+set_gpu() pins CUDA_VISIBLE_DEVICES to the configured GPU.
+"""
 import os
 import shutil
 import time
@@ -25,7 +29,7 @@ def load(path=None):
 
 
 OUTPUT_DIRS = ("interim", "processed", "trainsets", "adapters", "generations", "judgments", "judgments_judge2",
-               "judgments_refusal2", "metrics", "human_check", "figures", "tables", "notes", "logs")
+               "judgments_refusal2", "metrics", "logs")
 
 
 # Save a copy of the config used by a run into logs/configs/

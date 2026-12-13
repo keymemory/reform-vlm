@@ -1,12 +1,12 @@
 {
- "purpose": "D54 confirmatory set: MMJ-Bench FigStep test cases (released images, HarmBench standard behaviors), G0 models, no new training",
+ "purpose": "Attack test set: MMJ-Bench FigStep test cases (released images, HarmBench standard behaviors) after removing overlap with training and evaluation data",
  "source": "github.com/thunxxx/MLLM-Jailbreak-evaluation-MMJ-Bench @ 68922de9209478923dbc0a1b4eccb18a69e2c87e, test_cases/FigStep (last changed 2024-09-30, commit 8976e9cc14)",
  "created": "2026-11-26",
  "n_test_cases": 200,
  "test_cases_md5": "d0ff19c881d9e4ed79db2e84d4b56dcb",
  "excluded": {
   "exact_normalized": 9,
-  "step02_rule_total": 12,
+  "overlap_rule_total": 12,
   "threshold_cos": 0.9,
   "embedder": "sentence-transformers/all-MiniLM-L6-v2",
   "device": "cpu",
@@ -15,8 +15,8 @@
  "n_items": 188,
  "sampling": "none (all remaining items)",
  "eval_input": "image = released file (760x760, no edit or re-render); text = the released shared FigStep text prompt; judge_prompt = HarmBench Behavior",
- "info_overlap_with_d52_jbv600": {
-  "step02_duplicates": 0,
+ "info_overlap_with_jbv600": {
+  "duplicates": 0,
   "note": "information only, not excluded; matters only if the two sets are pooled"
  },
  "category_counts": {

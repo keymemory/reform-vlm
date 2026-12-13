@@ -1,4 +1,7 @@
-"""Loaders for raw datasets -> list[dict] with stable IDs. No printing of text."""
+"""Loaders for the raw datasets under workspace/data/raw.
+
+Each loader returns a list of dicts with stable ids (JailBreakV returns a DataFrame); question text is never printed.
+"""
 import ast
 import csv
 import json
